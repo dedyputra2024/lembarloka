@@ -48,9 +48,8 @@ let lastFocusedBeforeModal = null;
 function applySystemConfig(cfg) {
   if (!cfg || typeof cfg !== 'object') return;
   systemConfig = {...systemConfig, ...cfg};
-  const waNum = String(systemConfig.whatsapp_number || '6285794766692');
   document.querySelectorAll('.wa-number-text').forEach(node => {
-    node.textContent = waNum;
+    node.textContent = 'Layanan Pengaduan Internal (WhatsApp Dinonaktifkan)';
   });
   if ($('footerSystemName') && systemConfig.system_name) {
     $('footerSystemName').textContent = systemConfig.system_name;
@@ -133,9 +132,8 @@ function el(tag, cls, txt) {
 // -------------------------------------------------------------
 
 function openWhatsAppUrl(text) {
-  const waNum = String(systemConfig.whatsapp_number || '6285794766692').replace(/\D/g, '') || '6285794766692';
-  const url = `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`;
-  window.open(url, '_blank', 'noopener,noreferrer');
+  // Fitur WhatsApp dinonaktifkan demi privasi nomor telepon
+  alert('Layanan pengalihan pesan eksternal WhatsApp sedang dinonaktifkan demi privasi. Laporan Anda tetap berhasil tersimpan secara aman dalam sistem database perpustakaan.');
 }
 
 async function recordComplaintToSystem(reporterType, reporterName, category, bookTitle, message) {

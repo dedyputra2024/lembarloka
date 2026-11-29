@@ -402,20 +402,20 @@
     <div id="readingRuler" class="reading-ruler" style="display:none;" aria-hidden="true"></div>
 
     <!-- FLOATING WHATSAPP BUTTON (AKSESIBEL VIA KEYBOARD) -->
-    <button type="button" class="wa-floating-btn" id="waFloatingBtn" aria-label="Buka formulir layanan pengaduan WhatsApp (08.00 sampai 21.00 WIB)">
+    <button type="button" class="wa-floating-btn" id="waFloatingBtn" aria-label="Buka formulir layanan pengaduan perpustakaan" title="Layanan Pengaduan">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-        <span>Bantuan WhatsApp (08.00–21.00 WIB)</span>
+        <span>Layanan Pengaduan (Internal)</span>
     </button>
 
     <!-- MODAL POPUP PENGADUAN WHATSAPP (Masyarakat / Pembaca) -->
     <dialog id="waModal" aria-labelledby="waModalTitle">
         <div class="modal-box">
             <div class="heading">
-                <h2 id="waModalTitle">Layanan Pengaduan WhatsApp</h2>
+                <h2 id="waModalTitle">Layanan Pengaduan Layanan</h2>
                 <button type="button" data-close aria-label="Tutup">×</button>
             </div>
             <p style="font-size:13.5px;color:#50584d;margin-top:0;">
-                Sampaikan kendala atau saran Anda langsung ke nomor resmi Admin LembarLoka (<strong class="wa-number-text">6285794766692</strong>). Pesan akan otomatis diformat rapi dan dicatat dalam sistem.
+                Sampaikan kendala, saran, atau pelaporan hak cipta Anda. Laporan akan otomatis tercatat secara aman dalam sistem database perpustakaan.
             </p>
             <form id="waComplaintForm">
                 <label>Judul Buku / Koleksi Terkait:
@@ -437,8 +437,7 @@
                 <p id="waModalMsg" role="status" style="margin:8px 0;font-size:13px;"></p>
                 <div style="display:flex;gap:10px;margin-top:14px;">
                     <button type="submit" class="btn-wa-submit" id="btnSubmitWa">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        Buka WhatsApp &amp; Kirim Pengaduan
+                        Kirim Laporan Pengaduan
                     </button>
                     <button type="button" class="btn-subtle" data-close>Batal</button>
                 </div>
@@ -707,7 +706,7 @@
                 <div style="background:#fff7ed;padding:14px 18px;border-radius:8px;border:1px solid #fed7aa;margin-top:14px;">
                     <h4 style="margin:0 0 6px;color:#9a3412;font-size:15px;">Alur Pengajuan Takedown Konten Resmi:</h4>
                     <ol style="font-size:13px;line-height:1.6;margin:0;padding-left:18px;color:#7c2d12;">
-                        <li>Buka formulir pengaduan WhatsApp (<strong class="wa-number-text">6285794766692</strong>) dengan kategori <strong>“Klaim Hak Cipta / Permohonan Takedown Konten (UU 28/2014)”</strong> atau tekan tombol Permohonan Takedown di detail buku.</li>
+                        <li>Kirimkan pengaduan melalui formulir pengaduan dengan kategori <strong>“Klaim Hak Cipta / Permohonan Takedown Konten (UU 28/2014)”</strong> atau tekan tombol Permohonan Takedown di detail buku.</li>
                         <li>Sertakan judul karya, nomor ID koleksi, identitas pemegang hak, serta bukti kepemilikan hak cipta.</li>
                         <li>Kurator &amp; Admin akan menonaktifkan status publikasi buku (mengembalikan ke Draft/Arsip) selama proses verifikasi.</li>
                     </ol>
@@ -723,7 +722,7 @@
                     <li><strong>Data Pengaduan Masyarakat:</strong> Nama pelapor (opsional/samaran diperbolehkan), kategori, judul terkait, dan isi pesan disimpan di server untuk penanganan tiket aduan. Pengiriman via WhatsApp tunduk pada kebijakan layanan WhatsApp pihak ketiga.</li>
                     <li><strong>Data Staf &amp; Log Audit:</strong> Identitas staf (username, nama, email, peran, hash sandi) dan catatan aktivitas (aktor, waktu, aksi, hasil, alamat IP) dicatat untuk akuntabilitas keamanan.</li>
                     <li><strong>Retensi &amp; Pihak Pengakses:</strong> Data pengaduan dan akun staf diakses hanya oleh Administrator (serta Pustakawan untuk daftar aduan masuk). Log audit disimpan dalam arsip bulanan dengan kebijakan retensi <strong>12 bulan</strong>.</li>
-                    <li><strong>Permintaan Penghapusan / Koreksi Data:</strong> Anda dapat mengajukan koreksi atau penghapusan catatan pengaduan maupun data staf yang sudah tidak aktif dengan menghubungi Administrator melalui kanal WhatsApp resmi (<strong class="wa-number-text">6285794766692</strong>) dan menyertakan nomor laporan atau identitas akun terkait.</li>
+                    <li><strong>Permintaan Penghapusan / Koreksi Data:</strong> Anda dapat mengajukan koreksi atau penghapusan catatan pengaduan maupun data staf yang sudah tidak aktif dengan menghubungi Administrator melalui formulir pengaduan resmi dan menyertakan nomor laporan atau identitas akun terkait.</li>
                 </ul>
             </div>
 
@@ -733,7 +732,7 @@
                 <p>Menemukan kendala membaca, berkas tidak dapat dibuka, kesalahan informasi katalog, atau permohonan penghapusan data / hak cipta?</p>
                 <div class="wa-info-card">
                     <p style="margin:0 0 6px;"><strong>Nomor WhatsApp Resmi Layanan LembarLoka:</strong></p>
-                    <div class="wa-badge-number wa-number-text">6285794766692</div>
+                    <div class="wa-badge-number wa-number-text">Pengaduan Terkelola Sistem</div>
                     <p style="margin:12px 0 6px;font-size:13.5px;color:#2e4437;font-weight:600;">
                         Jam Operasional Layanan Aduan: Setiap Hari, Pukul 08.00 – 21.00 WIB
                     </p>
@@ -1141,7 +1140,7 @@
             <div id="panelCuratorLaporAdmin" class="admin-panel" style="display:none;">
                 <h3>Penyampaian Laporan Operasional kepada Admin</h3>
                 <p style="font-size:13.5px;color:#555;">
-                    Sampaikan kendala teknis atau permohonan bantuan sistem langsung ke WhatsApp Admin (<strong class="wa-number-text">6285794766692</strong>). Pesan akan dicatat ke sistem dan diarahkan ke WhatsApp.
+                    Sampaikan kendala teknis atau permohonan bantuan sistem kepada Admin. Pesan akan dicatat ke sistem internal.
                 </p>
                 <form id="pustakawanLaporForm" style="max-width:580px;background:#f3efe5;padding:18px;border-radius:8px;border:1px solid #d4ccbd;">
                     <label>Kategori Laporan Internal *:
@@ -1161,8 +1160,7 @@
                     </label>
                     <p id="pustakawanMsgStatus" role="status" style="margin:8px 0;font-size:13px;"></p>
                     <button type="submit" class="btn-wa-submit" id="btnSendPustakawanWa" style="margin-top:10px;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        Kirim Laporan melalui WhatsApp
+                        Kirim Laporan Kendala Sistem
                     </button>
                 </form>
             </div>
@@ -1229,7 +1227,7 @@
         </div>
     </dialog>
 
-    <script type="module" src="./assets/app.js?v=20261129b"></script>
+    <script type="module" src="./assets/app.js?v=20261129c"></script>
 </body>
 
 </html>
