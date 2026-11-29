@@ -73,6 +73,18 @@ document.querySelectorAll('dialog').forEach(dlg => {
       lastFocusedBeforeModal = null;
     }
   });
+
+  // Delegasi klik penutup modal (semua tombol bertribut data-close di dalam dialog)
+  dlg.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => dlg.close());
+  });
+
+  // Tutup dialog saat klik di luar kotak modal (backdrop)
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg) {
+      dlg.close();
+    }
+  });
 });
 
 // Tutup sidebar secara default di perangkat seluler agar katalog langsung terlihat (UX-01)
