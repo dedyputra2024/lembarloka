@@ -1,0 +1,22 @@
+# Matikan directory browsing (keamanan)
+Options -Indexes
+
+# Blokir akses langsung ke berkas tersembunyi (dotfiles)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Blokir akses langsung ke berkas data, konfigurasi, skrip, arsip, dan dokumentasi
+<FilesMatch "\.(json|jsonl|lock|zip|tar|gz|py|bat|sh|md|txt|log|env|bak|sql|jsx|example)$">
+    Require all denied
+</FilesMatch>
+
+# Blokir akses HTTP ke direktori privat dan direktori non-runtime
+RedirectMatch 403 ^/(koleksi|src|contoh|Proyek(%20|\s)LembarLoka|tests|scripts)(/|$)
+
+# Header keamanan dasar (bila mod_headers aktif)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

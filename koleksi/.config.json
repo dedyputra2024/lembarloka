@@ -1,0 +1,10 @@
+{
+    "max_upload_size_mb": 10,
+    "allowed_formats": ["PDF"],
+    "allow_guest_browse": true,
+    "default_downloadable": true,
+    "default_categories": ["Teknologi Informasi"],
+    "system_name": "LembarLoka Perpustakaan Digital",
+    "whatsapp_number": "6285794766692",
+    "updated_at": "2026-11-22 16:35:00"
+}

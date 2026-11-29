@@ -1,0 +1,52 @@
+LEMBARLOKA — Panduan Operasional, Staging, & Deployment
+==========================================================
+
+1. Ringkasan Arsitektur Terkini
+   LembarLoka adalah perpustakaan digital berbasis web dengan dua peran staf:
+   - Pengunjung / Pembaca Umum: langsung menjelajah katalog terbit dan membaca
+     koleksi PDF (mode Flipbook atau Gulir Vertikal) tanpa kewajiban login.
+   - Pustakawan (Login): mengelola metadata, unggah PDF (default status Draft),
+     verifikasi hak publikasi, arsip (soft delete), dan ekspor cadangan.
+   - Administrator (Login): seluruh kewenangan pustakawan ditambah manajemen akun
+     staf, konfigurasi global, penghapusan permanen, audit log, dan pemulihan ZIP.
+
+2. Menjalankan di Staging Lokal (Laragon / Apache PHP 8.2+)
+   a. Letakkan proyek di C:\laragon\www\lembarloka dengan PHP 8.2+ (ekstensi zip,
+      fileinfo, gd, dan openssl aktif).
+   b. Pastikan direktori koleksi\ dapat ditulis oleh layanan Apache/PHP dan
+      terlindungi oleh koleksi\.htaccess (Require all denied).
+   c. Buat/rotasi akun staf awal melalui CLI (tidak ada sandi bawaan di kode):
+      php scripts/init_staff.php --username=admin --role=admin --name="Admin Sistem"
+      php scripts/init_staff.php --username=pustakawan --role=pustakawan --name="Pustakawan"
+      (Gunakan kata sandi minimal 8 karakter dengan kombinasi huruf dan angka).
+   d. Buka http://localhost/lembarloka/ melalui peramban.
+
+3. Batas Unggah Hosting Gratis & Kebijakan Berkas PDF
+   - Hosting gratis seperti InfinityFree umumnya membatasi ukuran berkas tunggal
+     sekitar 10 MB terlepas dari angka upload_max_filesize di PHP.
+   - Oleh karena itu konfigurasi bawaan membatasi unggah PDF maksimal 10 MB.
+   - Koleksi baru selalu disimpan sebagai Draft dan memerlukan isian Pemegang Hak
+     serta Bukti Izin Publikasi sebelum kurator dapat menerbitkannya.
+
+4. Pencadangan & Pemulihan (Backup ZIP v2.0 & Rollback)
+   - Fitur Unduh Backup Lengkap (.ZIP) mengekspor koleksi PDF, sampul, metadata,
+     konfigurasi sistem, laporan pengaduan, log audit bulanan, serta manifest v2.0
+     dengan checksum SHA-256 setiap berkas.
+   - Demi keamanan, berkas .users.json (hash kata sandi) TIDAK dimasukkan ke ZIP.
+     Saat memulihkan ke server baru, buat ulang akun admin melalui
+     scripts/init_staff.php atau variabel lingkungan.
+   - Gunakan tombol "Uji Validasi ZIP (Dry-Run)" di Panel Admin sebelum melakukan
+     pemulihan penuh; sistem otomatis membatalkan (rollback) bila ada gangguan.
+
+5. Deployment Terkendali ke Hosting
+   - Jangan pernah menyimpan kata sandi FTP di dalam folder proyek atau ZIP.
+   - Salin .deploy.env.example ke %USERPROFILE%\.lembarloka.env lalu isi dengan
+     kredensial FTP yang telah dirotasi.
+   - Uji daftar berkas runtime:   python deploy_live.py --dry-run
+   - Unggah berkas runtime saja:  python deploy_live.py --cleanup-remote
+
+6. Menjalankan Uji Penerimaan Otomatis (Staging)
+   - Pastikan PHP CLI aktif di PATH, lalu jalankan:
+     php tests/run_tests.php
+   - Pengujian berjalan pada direktori sementara terisolasi di %TEMP% tanpa
+     mengubah data produksi di folder koleksi\.

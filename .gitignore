@@ -1,0 +1,42 @@
+# Environment & Secret Credentials
+.env
+.env.*
+!.deploy.env.example
+*.env
+.lembarloka.env
+
+# User Data, Passwords, & System Database
+koleksi/.users.json
+koleksi/.complaints.json
+koleksi/.audit_logs/
+koleksi/.audit_log.json
+koleksi/.login_attempts.json
+koleksi/*.lock
+koleksi/*/*.lock
+*.lock
+
+# Temporary & Staging Directories
+koleksi/.baru-*
+koleksi/.hapus-*
+.baru-*
+.hapus-*
+
+# Large Collection Binaries (Optional / Avoid pushing large PDF to Git)
+koleksi/*/book.pdf
+
+# Dependencies & Build Artefacts
+node_modules/
+dist/
+*.log
+
+# Internal Project Reports & Private Client Documentation
+Proyek LembarLoka/
+*.docx
+*.pptx
+contoh/
+
+# OS & Editor generated files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

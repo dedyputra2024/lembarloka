@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LembarLoka · Perpustakaan Digital</title>
+    <link rel="icon" href="assets/icon.png">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+    <!-- 1. FULL PAGE GATEWAY LOGIN SCREEN (KHUSUS ADMIN & PUSTAKAWAN) -->
+    <div id="authGate" class="auth-gate-wrapper" style="display:none;">
+        <div class="auth-gate-bg-shelves"></div>
+        <div class="auth-gate-table-surface"></div>
+
+        <div class="auth-card-container">
+            <div class="auth-card">
+                <!-- Header Brand & Seal -->
+                <div class="auth-header">
+                    <div class="auth-emblem" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+                            <path d="M6 6h10"/>
+                            <path d="M6 10h10"/>
+                        </svg>
+                    </div>
+                    <h2 class="auth-title">LembarLoka · Masuk Petugas</h2>
+                </div>
+
+                <p class="auth-subtitle">Akses khusus Administrator &amp; Pustakawan untuk pengelolaan repositori digital.</p>
+
+                <div class="auth-divider"></div>
+
+                <!-- VIEW 1: FORM MASUK STAF -->
+                <form id="loginForm" class="auth-form-view">
+                    <div class="auth-row">
+                        <label for="loginUsername" class="auth-label">Nama Pengguna :</label>
+                        <input type="text" id="loginUsername" name="username" class="auth-input-pill" required autocomplete="username" placeholder="Masukkan ID / nama pengguna staf">
+                    </div>
+                    <div class="auth-row">
+                        <label for="loginPassword" class="auth-label">Kata Sandi :</label>
+                        <div class="auth-password-wrapper">
+                            <input type="password" id="loginPassword" name="password" class="auth-input-pill" required autocomplete="current-password" placeholder="Masukkan kata sandi">
+                            <button type="button" class="btn-toggle-pwd" id="btnToggleLoginPwd" title="Tampilkan/Sembunyikan Kata Sandi" aria-label="Tampilkan kata sandi"></button>
+                        </div>
+                    </div>
+
+                    <p id="authMsg" class="auth-msg" role="status"></p>
+
+                    <!-- Tombol Aksi Pill -->
+                    <div class="auth-actions-row">
+                        <button type="submit" class="auth-btn-pill auth-btn-primary" id="btnLoginSubmit">Masuk</button>
+                        <button type="button" class="auth-btn-pill auth-btn-secondary" id="btnSwitchChangePwd">Ganti Kata Sandi</button>
+                        <button type="button" class="auth-btn-pill auth-btn-catalog" id="btnBackToCatalog">← Kembali ke Katalog</button>
+                    </div>
+                </form>
+
+                <!-- VIEW 2: FORM GANTI KATA SANDI STAF -->
+                <form id="changePwdForm" class="auth-form-view" style="display:none;">
+                    <div class="auth-row">
+                        <label for="pwdUsername" class="auth-label">Nama Pengguna :</label>
+                        <input type="text" id="pwdUsername" name="username" class="auth-input-pill" required autocomplete="username" placeholder="ID / nama pengguna staf">
+                    </div>
+                    <div class="auth-row">
+                        <label for="pwdOld" class="auth-label">Kata Sandi Lama :</label>
+                        <div class="auth-password-wrapper">
+                            <input type="password" id="pwdOld" name="old_password" class="auth-input-pill" required autocomplete="current-password" placeholder="Kata sandi saat ini">
+                            <button type="button" class="btn-toggle-pwd" id="btnToggleOldPwd" title="Tampilkan/Sembunyikan Kata Sandi" aria-label="Tampilkan kata sandi saat ini"></button>
+                        </div>
+                    </div>
+                    <div class="auth-row">
+                        <label for="pwdNew" class="auth-label">Kata Sandi Baru :</label>
+                        <div class="auth-password-wrapper">
+                            <input type="password" id="pwdNew" name="new_password" class="auth-input-pill" required autocomplete="new-password" minlength="8" placeholder="Minimal 8 karakter (huruf &amp; angka)">
+                            <button type="button" class="btn-toggle-pwd" id="btnToggleNewPwd" title="Tampilkan/Sembunyikan Kata Sandi" aria-label="Tampilkan kata sandi baru"></button>
+                        </div>
+                    </div>
+
+                    <p id="pwdMsg" class="auth-msg" role="status"></p>
+
+                    <!-- Tombol Aksi Pill -->
+                    <div class="auth-actions-row">
+                        <button type="submit" class="auth-btn-pill auth-btn-primary" id="btnSavePwdSubmit">Simpan Sandi Baru</button>
+                        <button type="button" class="auth-btn-pill auth-btn-secondary" id="btnSwitchLogin">Kembali ke Masuk</button>
+                        <button type="button" class="auth-btn-pill auth-btn-catalog" id="btnPwdBackToCatalog">← Kembali ke Katalog</button>
+                    </div>
+                </form>
+
+
+            </div>
+
+            <!-- Plakat Emas Refleksi Meja Perpustakaan -->
+            <div class="auth-gold-plaque" aria-hidden="true">
+                <div class="plaque-inner">
+                    <span>LEMBARLOKA</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. MAIN APPLICATION (KATALOG & DASHBOARD) -->
+    <div id="mainApp">
+        <!-- HEADER & NAVIGASI PUBLIK -->
+        <header>
+            <div class="wrap mast">
+                <div class="brand-group">
+                    <a class="brand" href="./">
+                        <img src="assets/icon.png" width="34" height="34" alt="LembarLoka">
+                        <span>LembarLoka</span>
+                    </a>
+                    <span class="badge-std" title="Mengacu prinsip layanan GB/T 28220, GB/T 26816, UU No. 28/2014 &amp; UU No. 27/2022">Mengacu Prinsip GB/T &amp; UU RI</span>
+                </div>
+
+                <nav class="nav-links">
+                    <button type="button" class="nav-btn active" id="navCatalog">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+                        <span>Katalog Koleksi</span>
+                    </button>
+                    <button type="button" class="nav-btn" id="navCurator" style="display:none;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                        <span>Dasbor Pustakawan</span>
+                    </button>
+                    <button type="button" class="nav-btn" id="navAdmin" style="display:none;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <span>Panel Admin</span>
+                    </button>
+                    <button type="button" class="nav-btn" id="navInfo">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        <span>Informasi &amp; Privasi</span>
+                    </button>
+                </nav>
+
+                <div class="auth-user-bar">
+                    <!-- Login Button for Staff -->
+                    <button type="button" class="btn-auth-open" id="btnOpenAuth">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                        <span>Masuk Petugas</span>
+                    </button>
+
+                    <!-- Logged In Staff Badge -->
+                    <div id="loggedInUserBox" style="display:none;" class="logged-user-tag">
+                        <span id="loggedUserName" class="logged-name"></span>
+                        <button type="button" id="btnAuthChangePwd" class="btn-subtle-sm" title="Ganti Kata Sandi">Ganti Sandi</button>
+                        <button type="button" id="btnLogout" class="btn-subtle-sm btn-logout" title="Keluar">Keluar</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PENGUMUMAN PERPUSTAKAAN -->
+        <div class="wrap announcement-bar" id="announcement">
+            <span class="ann-badge">LAYANAN PUBLIK</span>
+            <span class="ann-text">Selamat datang di <strong>LembarLoka</strong>. Seluruh koleksi berstatus terbit dapat diakses dan dibaca langsung oleh masyarakat luas <strong>tanpa kewajiban registrasi atau login</strong>.</span>
+        </div>
+
+        <main class="wrap">
+            <!-- INTRO & ACTIONS -->
+            <div class="intro">
+                <div>
+                    <h1>Katalog Perpustakaan Digital</h1>
+                    <p id="count">Memuat koleksi…</p>
+                </div>
+                <div class="intro-actions">
+                    <button class="btn-secondary" id="btnBackup" style="display:none;" title="Ekspor data katalog ke JSON standar interoperabilitas">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Cadangan Data</span>
+                    </button>
+                    <button class="primary" id="add" style="display:none;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span>Tambah Koleksi</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PENCARIAN & MULTI-FILTER -->
+            <section class="filters-panel" aria-label="Pencarian dan Filter Koleksi">
+                <div class="search-row">
+                    <div class="search-input-group">
+                        <input id="search" type="search" aria-label="Cari judul, pengarang, subjek atau ISBN" placeholder="Cari judul buku, nama pengarang, subjek, atau ISBN…">
+                        <button id="searchBtn" type="button" aria-label="Cari koleksi">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg> Cari
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filter-controls-row">
+                    <div class="control-item">
+                        <label for="categories">Subjek / Kategori:</label>
+                        <select id="categories" aria-label="Kategori">
+                            <option value="">Semua kategori</option>
+                        </select>
+                    </div>
+
+                    <div class="control-item">
+                        <label for="sortSelector">Urutkan:</label>
+                        <select id="sortSelector" aria-label="Urutan tampilan">
+                            <option value="latest">Terbaru Ditambahkan</option>
+                            <option value="title_asc">Judul (A — Z)</option>
+                            <option value="title_desc">Judul (Z — A)</option>
+                            <option value="year_desc">Tahun Terbit (Terbaru)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-item filter-reset">
+                        <button type="button" id="btnResetFilter" class="btn-subtle">Reset Filter</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TATA LETAK KATALOG & SIDEBAR LAYANAN (OPTIMASI WHITESPACE) -->
+            <div class="catalog-layout">
+                <div class="catalog-main">
+                    <!-- STATUS FEEDBACK -->
+                    <p id="status" role="status"></p>
+
+                    <!-- GRID RAK KATALOG -->
+                    <div id="shelf" class="grid" aria-live="polite"></div>
+
+                    <!-- PAGINATION CONTROLS -->
+                    <div class="pagination-wrapper" id="paginationWrap">
+                        <button type="button" class="btn-page" id="btnPrevPage" disabled>‹ Sebelumnya</button>
+                        <div class="page-numbers" id="pageNumbers"></div>
+                        <button type="button" class="btn-page" id="btnNextPage" disabled>Selanjutnya ›</button>
+                    </div>
+                </div>
+
+                <!-- SIDEBAR LAYANAN & PANDUAN LITERASI -->
+                <aside class="catalog-sidebar" aria-label="Panduan Membaca dan Kebijakan">
+                    <details class="sidebar-card" open>
+                        <summary class="sidebar-summary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            <span>Panduan Membaca Digital</span>
+                        </summary>
+                        <div class="sidebar-body">
+                            <p>Nikmati pembacaan dokumen digital langsung di peramban Anda dalam mode Flipbook maupun Gulir Vertikal:</p>
+                            <ul class="sidebar-list">
+                                <li><strong>Buka Dokumen:</strong> Tekan tombol <em>Baca</em> pada kartu buku untuk membuka ruang baca.</li>
+                                <li><strong>Balik Lembar / Gulir:</strong> Gunakan sudut halaman, tombol panah (←/→), atau beralih ke Mode Gulir Vertikal di ponsel.</li>
+                                <li><strong>Fitur Pembaca:</strong> Mendukung perbesaran (zoom 75%–200%), layar penuh, serta daftar bookmark lokal di peramban.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sidebar-card" open>
+                        <summary class="sidebar-summary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <span>Prinsip Layanan &amp; Privasi</span>
+                        </summary>
+                        <div class="sidebar-body">
+                            <p>Pengelolaan LembarLoka mengacu pada prinsip tata kelola perpustakaan digital dan perlindungan data:</p>
+                            <div class="sidebar-highlight">
+                                <strong>Bebas Akun Pengunjung:</strong> Membaca koleksi terbit tanpa kewajiban registrasi profil.<br>
+                                <strong>Integritas SHA-256:</strong> Sidik jari berkas PDF dicatat dan diverifikasi kurator.<br>
+                                <strong>Kurasi Hak Terbit:</strong> Koleksi ditinjau status izinnya sebelum dipublikasikan (UU No. 28/2014).
+                            </div>
+                        </div>
+                    </details>
+                </aside>
+            </div>
+        </main>
+
+        <!-- FOOTER INFORMASI SISTEM -->
+        <footer>
+            <div class="wrap footer-content">
+                <p><strong id="footerSystemName">LembarLoka</strong> · Perpustakaan Digital Terbuka · Mengacu Prinsip Layanan Publik, Hak Cipta (UU 28/2014), &amp; Privasi (UU 27/2022).</p>
+                <p class="footer-meta">Hak Cipta &copy; 2026 LembarLoka Perpustakaan Digital · Untuk informasi lisensi dan penurunan konten (takedown), buka menu Informasi &amp; Privasi.</p>
+            </div>
+        </footer>
+    </div><!-- /#mainApp -->
+
+    <!-- FLOATING WHATSAPP BUTTON (AKSESIBEL VIA KEYBOARD) -->
+    <button type="button" class="wa-floating-btn" id="waFloatingBtn" aria-label="Buka formulir layanan pengaduan WhatsApp (08.00 sampai 21.00 WIB)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        <span>Bantuan WhatsApp (08.00–21.00 WIB)</span>
+    </button>
+
+    <!-- MODAL POPUP PENGADUAN WHATSAPP (Masyarakat / Pembaca) -->
+    <dialog id="waModal" aria-labelledby="waModalTitle">
+        <div class="modal-box">
+            <div class="heading">
+                <h2 id="waModalTitle">Layanan Pengaduan WhatsApp</h2>
+                <button type="button" data-close aria-label="Tutup">×</button>
+            </div>
+            <p style="font-size:13.5px;color:#50584d;margin-top:0;">
+                Sampaikan kendala atau saran Anda langsung ke nomor resmi Admin LembarLoka (<strong class="wa-number-text">6285794766692</strong>). Pesan akan otomatis diformat rapi dan dicatat dalam sistem.
+            </p>
+            <form id="waComplaintForm">
+                <label>Judul Buku / Koleksi Terkait:
+                    <input type="text" id="waBookTitle" placeholder="Contoh: Catatan Pesisir (opsional jika umum)">
+                </label>
+                <label>Kategori Pengaduan *:
+                    <select id="waCategory" required>
+                        <option value="Kendala membaca buku">Kendala membaca buku</option>
+                        <option value="File buku tidak dapat dibuka">File buku tidak dapat dibuka</option>
+                        <option value="Klaim Hak Cipta / Permohonan Takedown Konten (UU 28/2014)">Klaim Hak Cipta / Permohonan Takedown Konten (UU 28/2014)</option>
+                        <option value="Informasi koleksi tidak sesuai">Informasi koleksi tidak sesuai</option>
+                        <option value="Kesalahan informasi katalog">Kesalahan informasi katalog</option>
+                        <option value="Saran dan masukan layanan">Saran dan masukan layanan</option>
+                    </select>
+                </label>
+                <label>Uraian Kendala / Pesan *:
+                    <textarea id="waMessage" rows="3" required placeholder="Jelaskan kendala yang dialami secara singkat..."></textarea>
+                </label>
+                <p id="waModalMsg" role="status" style="margin:8px 0;font-size:13px;"></p>
+                <div style="display:flex;gap:10px;margin-top:14px;">
+                    <button type="submit" class="btn-wa-submit" id="btnSubmitWa">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        Buka WhatsApp &amp; Kirim Pengaduan
+                    </button>
+                    <button type="button" class="btn-subtle" data-close>Batal</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- MODAL 1: DETAIL LENGKAP METADATA KOLEKSI -->
+    <dialog id="detailModal" aria-labelledby="detailModalTitle">
+        <div class="modal-box">
+            <div class="heading">
+                <h2 id="detailModalTitle">Detail Metadata Koleksi</h2>
+                <button type="button" data-close aria-label="Tutup">×</button>
+            </div>
+            <div class="detail-layout">
+                <div class="detail-cover-col">
+                    <img id="detailCover" class="detail-cover-img" alt="">
+                    <span id="detailAccessBadge" class="badge-access"></span>
+                    <button type="button" class="primary w-full btn-icon-flex" id="detailBtnRead" style="margin-top:12px;justify-content:center;">Buka Dokumen</button>
+                    <button type="button" class="btn-subtle w-full btn-icon-flex" id="detailBtnDownload" style="margin-top:6px;justify-content:center;">Unduh PDF</button>
+                    <button type="button" class="btn-wa-action w-full" id="detailBtnWaReport" style="margin-top:10px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        Laporkan via WhatsApp
+                    </button>
+                    <button type="button" class="btn-subtle w-full" id="detailBtnTakedown" style="margin-top:6px;color:#8b3232;">Permohonan Takedown / Hak Cipta</button>
+                    <p class="detail-note" style="font-size:11.5px;color:#626b5e;text-align:left;margin-top:10px;line-height:1.4;">
+                        Catatan: Pembacaan daring memuat berkas PDF di peramban. Tombol unduh mengikuti kebijakan lisensi resmi yang ditetapkan kurator.
+                    </p>
+                </div>
+                <div class="detail-info-col">
+                    <h3 id="detailTitle" class="detail-title"></h3>
+                    <div class="meta-tag-list" id="detailTags"></div>
+                    
+                    <h4 class="meta-section-head">Deskripsi &amp; Abstrak</h4>
+                    <p id="detailAbstract" class="detail-abstract"></p>
+
+                    <h4 class="meta-section-head">Data Bibliografis (Mengacu Prinsip GB/T 26816)</h4>
+                    <table class="meta-table">
+                        <tbody>
+                            <tr><th>ID Koleksi</th><td id="metaColId">-</td></tr>
+                            <tr><th>Pengarang / Kreator</th><td id="metaCreator">-</td></tr>
+                            <tr><th>Penerbit</th><td id="metaPublisher">-</td></tr>
+                            <tr><th>Tahun Terbit / Edisi</th><td id="metaYear">-</td></tr>
+                            <tr><th>ISBN / Standar ID</th><td id="metaIsbn">-</td></tr>
+                            <tr><th>Bahasa</th><td id="metaLang">-</td></tr>
+                            <tr><th>Format / Tipe</th><td id="metaFormat">-</td></tr>
+                            <tr><th>Subjek / Topik</th><td id="metaSubject">-</td></tr>
+                            <tr><th>Tautan Sumber</th><td id="metaSourceUrl">-</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="meta-section-head">Hak Cipta &amp; Status Dokumen (UU 28/2014)</h4>
+                    <table class="meta-table">
+                        <tbody>
+                            <tr><th>Jenis Lisensi</th><td id="metaLicense">-</td></tr>
+                            <tr><th>Pemegang Hak</th><td id="metaRightsHolder">-</td></tr>
+                            <tr><th>Bukti Izin Publikasi</th><td id="metaRightsEvidence">-</td></tr>
+                            <tr><th>Status Verifikasi Hak</th><td id="metaRightsVerified">-</td></tr>
+                            <tr><th>Kebijakan Akses</th><td id="metaAccessPolicy">-</td></tr>
+                            <tr><th>Status Publikasi</th><td id="metaPubStatus">-</td></tr>
+                            <tr><th>Integritas (SHA-256)</th><td id="metaChecksum" class="mono-code">-</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- MODAL 2: FORM TAMBAH / EDIT KOLEKSI (Pustakawan & Admin) -->
+    <dialog id="upload" aria-labelledby="formModalTitle">
+        <form id="form">
+            <div class="heading">
+                <h2 id="formModalTitle">Tambah Koleksi Baru</h2>
+                <button type="button" data-close aria-label="Tutup">×</button>
+            </div>
+            <p class="form-instruction">Koleksi baru disimpan sebagai <strong>Draft</strong> terlebih dahulu sebelum kurator memverifikasi hak cipta dan menerbitkannya.</p>
+
+            <div class="form-grid">
+                <div class="form-col">
+                    <label>File Dokumen PDF <small id="uploadSizeHint">(Maksimal 10 MB, format PDF tanpa enkripsi)</small>
+                        <input type="file" name="pdf" id="inputPdfFile" accept=".pdf,application/pdf">
+                    </label>
+                    <label>Judul Koleksi *
+                        <input name="title" id="inputTitle" minlength="2" maxlength="300" required placeholder="Judul buku atau dokumen">
+                    </label>
+                    <label>Pengarang / Kreator
+                        <input name="creator" id="inputCreator" maxlength="200" placeholder="Nama penulis atau organisasi">
+                    </label>
+                    <label>Penerbit
+                        <input name="publisher" id="inputPublisher" maxlength="150" placeholder="Penerbit atau lembaga rilis">
+                    </label>
+                    <div class="form-row-2">
+                        <label>Tahun Terbit
+                            <input name="publication_year" id="inputYear" type="number" min="1450" max="2099" placeholder="2026">
+                        </label>
+                        <label>Bahasa
+                            <select name="language" id="inputLanguage">
+                                <option value="id">Indonesia (id)</option>
+                                <option value="en">Inggris (en)</option>
+                                <option value="zh">Mandarin (zh)</option>
+                                <option value="ar">Arab (ar)</option>
+                                <option value="ms">Melayu (ms)</option>
+                                <option value="other">Lainnya</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>Nomor ISBN / Standar ID <small>(opsional, divalidasi ISBN-10/13)</small>
+                        <input name="isbn" id="inputIsbn" maxlength="40" placeholder="Contoh: 978-602-XXXX-XX-X atau -">
+                    </label>
+                    <label>URL Sumber Resmi <small>(opsional)</small>
+                        <input type="url" name="source_url" id="inputSourceUrl" maxlength="500" placeholder="https://repositori-resmi.example.org/dokumen">
+                    </label>
+                </div>
+
+                <div class="form-col">
+                    <label>Kategori Utama *
+                        <select id="selectCategory" required>
+                            <option value="" disabled selected>-- Pilih Kategori --</option>
+                            <option value="Teknologi Informasi">Teknologi Informasi</option>
+                            <option value="__NEW__" style="font-weight: 600; color: #244d3e;">+ Tambah Kategori Baru...</option>
+                        </select>
+                    </label>
+                    <div id="newCategoryWrapper" style="display:none;margin-top:6px;">
+                        <label style="font-size:12.5px;color:#244d3e;font-weight:600;">Ketik Nama Kategori Baru:
+                            <input type="text" id="inputNewCategory" maxlength="80" placeholder="Misal: Kecerdasan Buatan, Sains, Bisnis">
+                        </label>
+                    </div>
+                    <input type="hidden" name="category" id="inputCategory">
+                    <label>Tajuk Subjek / Kata Kunci
+                        <input name="subject" id="inputSubject" maxlength="300" placeholder="Topik spesifik dipisahkan titik koma">
+                    </label>
+                    <label>Ringkasan / Abstrak
+                        <textarea name="abstract" id="inputAbstract" rows="3" maxlength="5000" placeholder="Ringkasan isi dokumen (2-4 kalimat)..."></textarea>
+                    </label>
+                    <label>Jenis Lisensi *
+                        <select name="license_type" id="inputLicense">
+                            <option value="Akses Terbuka (Open Access)">Akses Terbuka (Open Access / CC)</option>
+                            <option value="Hak Cipta Dilindungi (All Rights Reserved)">Hak Cipta Dilindungi (Izin Khusus)</option>
+                            <option value="Lisensi Khusus Institusi">Lisensi Khusus Institusi</option>
+                            <option value="Domain Publik">Domain Publik (Public Domain)</option>
+                        </select>
+                    </label>
+                    <div class="form-row-2">
+                        <label>Pemegang Hak Cipta
+                            <input name="rights_holder" id="inputRightsHolder" maxlength="150" placeholder="Nama pemegang hak / penerbit">
+                        </label>
+                        <label>Kebijakan Akses
+                            <select name="access_policy" id="inputAccessPolicy">
+                                <option value="Public (Bebas Baca &amp; Unduh)">Bebas Baca &amp; Unduh</option>
+                                <option value="Read-Only (Hanya Baca)">Hanya Baca (Tanpa Unduh)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>Bukti / Dasar Izin Publikasi <small>(wajib diisi sebelum status Published)</small>
+                        <input name="rights_evidence" id="inputRightsEvidence" maxlength="300" placeholder="Misal: Surat Izin No. 12/2026 atau URL CC-BY">
+                    </label>
+                    <label>Status Dokumen (RBAC)
+                        <select name="status" id="inputPubStatus">
+                            <option value="draft">Draft (Menunggu Verifikasi Kurator)</option>
+                            <option value="published">Published (Terbit di Katalog Publik)</option>
+                            <option value="archived">Archived (Diarsipkan - Nonpublik)</option>
+                        </select>
+                    </label>
+                    <div class="rights-verify-box">
+                        <label class="checkbox-label" style="display:flex;align-items:flex-start;gap:8px;margin:0;font-size:13px;">
+                            <input type="checkbox" name="rights_verified" id="inputRightsVerified" value="1">
+                            <span>Saya telah memeriksa keabsahan hak cipta, bukti izin publikasi, dan metadata dokumen ini.</span>
+                        </label>
+                    </div>
+                    <label class="checkbox-label" style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;">
+                        <input type="checkbox" name="is_downloadable" id="inputDownloadable" value="1" checked>
+                        <span>Izinkan Pengunduhan Berkas PDF oleh Pembaca</span>
+                    </label>
+                </div>
+            </div>
+
+            <p id="uploadMsg" role="status"></p>
+            <div class="modal-actions">
+                <button type="submit" class="primary" id="save">Simpan Koleksi</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- MODAL 3: GANTI SAMPUL BUKU -->
+    <dialog id="coverModal">
+        <form id="coverForm">
+            <div class="heading">
+                <h2>Ganti Sampul Koleksi</h2>
+                <button type="button" data-close aria-label="Tutup">×</button>
+            </div>
+            <p id="coverBookTitle" class="cover-target-title"></p>
+            <div class="cover-tabs">
+                <button type="button" id="tabPdfPage" class="tab-btn active">Dari Halaman PDF</button>
+                <button type="button" id="tabUploadImg" class="tab-btn">Unggah Gambar</button>
+            </div>
+            <div id="sectionPdfPage" class="cover-section">
+                <label for="coverPageSlider">Pilih Halaman: <strong id="coverPageNum">1</strong> / <span id="coverPageTotal">1</span></label>
+                <input type="range" id="coverPageSlider" min="1" max="1" value="1">
+                <div class="cover-preview-box">
+                    <p id="coverPageLoading">Memuat pratinjau PDF…</p>
+                    <div id="coverCanvasContainer"></div>
+                </div>
+            </div>
+            <div id="sectionUploadImg" class="cover-section" style="display:none;">
+                <label>Pilih file gambar <small>(JPG/PNG, maks 5 MB)</small>
+                    <input type="file" id="coverFileInput" accept="image/jpeg,image/png">
+                </label>
+                <div class="cover-preview-box">
+                    <img id="coverImgPreview" alt="" style="display:none;">
+                    <p id="coverImgPlaceholder">Pilih gambar untuk melihat pratinjau</p>
+                </div>
+            </div>
+            <p id="coverMsg" role="status"></p>
+            <button class="primary" id="saveCoverBtn">Simpan Sampul Baru</button>
+        </form>
+    </dialog>
+
+    <!-- MODAL 4: INFORMASI LAYANAN & KEBIJAKAN PRIVASI -->
+    <dialog id="infoModal" aria-labelledby="infoModalTitle">
+        <div class="modal-box">
+            <div class="heading">
+                <h2 id="infoModalTitle">Informasi Layanan &amp; Kebijakan Privasi</h2>
+                <button type="button" data-close aria-label="Tutup">×</button>
+            </div>
+            <div class="info-tabs">
+                <button type="button" id="tabServiceRules" class="tab-btn active">Aturan Layanan &amp; Akses</button>
+                <button type="button" id="tabCopyrightPolicy" class="tab-btn">Hak Cipta &amp; Takedown (UU 28/2014)</button>
+                <button type="button" id="tabPrivacyPolicy" class="tab-btn">Kebijakan Privasi (UU 27/2022)</button>
+                <button type="button" id="tabHelpReport" class="tab-btn">Layanan Bantuan WhatsApp</button>
+            </div>
+
+            <!-- Tab 1: Layanan -->
+            <div id="panelServiceRules" class="info-panel">
+                <h3>Prinsip Layanan Perpustakaan Digital (Mengacu GB/T 28220 &amp; GB/T 26816)</h3>
+                <p>LembarLoka dirancang mengacu pada prinsip tata kelola perpustakaan digital terbuka:</p>
+                <ul>
+                    <li><strong>Akses Tanpa Akun Pembaca:</strong> Apabila diaktifkan oleh Administrator, masyarakat dapat menjelajahi katalog dan membaca koleksi terbit tanpa kewajiban registrasi atau login.</li>
+                    <li><strong>Kurasi Sebelum Publikasi:</strong> Pengelolaan koleksi, verifikasi hak edar, dan publikasi hanya dapat dilakukan oleh staf berwenang (Pustakawan dan Admin).</li>
+                    <li><strong>Transparansi Kontrol Unduh:</strong> Untuk pembacaan daring, peramban tetap mengunduh salinan rendering sementara PDF. Pengaturan tombol unduh resmi mengikuti kebijakan lisensi masing-masing dokumen.</li>
+                    <li><strong>Pemeriksaan Integritas:</strong> Setiap berkas PDF dicatat nilai hash SHA-256-nya agar keutuhan berkas dapat diperiksa secara berkala.</li>
+                </ul>
+
+                <div style="margin-top:20px;background:#f4f8f2;padding:16px 20px;border-radius:8px;border:1px solid #c8dcc2;">
+                    <h4 style="margin:0 0 8px;color:#244d3e;font-size:16px;">Rujukan Prinsip Layanan &amp; Regulasi</h4>
+                    <p style="font-size:13px;line-height:1.5;color:#354d3f;margin:0 0 10px;">
+                        Catatan: Rujukan berikut adalah pedoman desain internal (bukan klaim sertifikasi lembaga resmi):
+                    </p>
+                    <ul style="font-size:13px;margin:0;padding-left:18px;line-height:1.6;color:#3d5246;">
+                        <li><strong>Prinsip GB/T 28220:</strong> Mengutamakan keterbacaan katalog publik, kecepatan akses dasar, dan keterbukaan layanan.</li>
+                        <li><strong>Prinsip GB/T 26816:</strong> Struktur metadata bibliografis baku (judul, pengarang, penerbit, tahun, ISBN, subjek, dan lisensi).</li>
+                        <li><strong>UU No. 27/2022 &amp; Prinsip GB/T 35273:</strong> Minimisasi data pribadi pembaca umum.</li>
+                        <li><strong>UU No. 28/2014 tentang Hak Cipta:</strong> Publikasi hanya untuk koleksi terbuka, domain publik, atau berizin sah.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab 2: Hak Cipta & Prosedur Takedown (UU 28/2014) -->
+            <div id="panelCopyrightPolicy" class="info-panel" style="display:none;">
+                <h3>Pemberitahuan Hak Cipta &amp; Prosedur Takedown (UU No. 28 Tahun 2014)</h3>
+                <p>Repositori digital LembarLoka menjunjung tinggi perlindungan hak moral dan hak ekonomi para pencipta serta penerbit:</p>
+                <ul>
+                    <li><strong>Dasar Legalitas Koleksi:</strong> Setiap judul yang diterbitkan wajib memiliki catatan pemegang hak dan bukti dasar izin publikasi (Open Access, Domain Publik, atau izin khusus).</li>
+                    <li><strong>Integritas Dokumen Digital:</strong> Berkas PDF diperiksa hash SHA-256-nya saat unggah, sebelum publikasi, dan saat audit integritas.</li>
+                    <li><strong>Hak Permohonan Penurunan Konten (Takedown):</strong> Jika Anda adalah pemegang hak cipta sah dan menemukan materi ditayangkan tanpa izin yang sesuai, Anda dapat mengajukan permohonan penurunan konten.</li>
+                </ul>
+                <div style="background:#fff7ed;padding:14px 18px;border-radius:8px;border:1px solid #fed7aa;margin-top:14px;">
+                    <h4 style="margin:0 0 6px;color:#9a3412;font-size:15px;">Alur Pengajuan Takedown Konten Resmi:</h4>
+                    <ol style="font-size:13px;line-height:1.6;margin:0;padding-left:18px;color:#7c2d12;">
+                        <li>Buka formulir pengaduan WhatsApp (<strong class="wa-number-text">6285794766692</strong>) dengan kategori <strong>“Klaim Hak Cipta / Permohonan Takedown Konten (UU 28/2014)”</strong> atau tekan tombol Permohonan Takedown di detail buku.</li>
+                        <li>Sertakan judul karya, nomor ID koleksi, identitas pemegang hak, serta bukti kepemilikan hak cipta.</li>
+                        <li>Kurator &amp; Admin akan menonaktifkan status publikasi buku (mengembalikan ke Draft/Arsip) selama proses verifikasi.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Tab 3: Privasi (UU 27/2022) -->
+            <div id="panelPrivacyPolicy" class="info-panel" style="display:none;">
+                <h3>Kebijakan Privasi &amp; Pelindungan Data Pribadi (Mengacu UU No. 27 Tahun 2022)</h3>
+                <p>Kebijakan ini menjelaskan bagaimana data diproses, disimpan, diakses, dan dihapus pada layanan LembarLoka:</p>
+                <ul>
+                    <li><strong>Data Pengunjung Pembaca Umum:</strong> Karena tidak diwajibkan membuat akun pembaca, server tidak mencatat nama, email, maupun riwayat judul yang Anda baca. Keterbatasannya, penanda halaman (bookmark) dan progres baca hanya tersimpan di <em>localStorage</em> peramban perangkat ini dan tidak tersinkronisasi lintas perangkat.</li>
+                    <li><strong>Data Pengaduan Masyarakat:</strong> Nama pelapor (opsional/samaran diperbolehkan), kategori, judul terkait, dan isi pesan disimpan di server untuk penanganan tiket aduan. Pengiriman via WhatsApp tunduk pada kebijakan layanan WhatsApp pihak ketiga.</li>
+                    <li><strong>Data Staf &amp; Log Audit:</strong> Identitas staf (username, nama, email, peran, hash sandi) dan catatan aktivitas (aktor, waktu, aksi, hasil, alamat IP) dicatat untuk akuntabilitas keamanan.</li>
+                    <li><strong>Retensi &amp; Pihak Pengakses:</strong> Data pengaduan dan akun staf diakses hanya oleh Administrator (serta Pustakawan untuk daftar aduan masuk). Log audit disimpan dalam arsip bulanan dengan kebijakan retensi <strong>12 bulan</strong>.</li>
+                    <li><strong>Permintaan Penghapusan / Koreksi Data:</strong> Anda dapat mengajukan koreksi atau penghapusan catatan pengaduan maupun data staf yang sudah tidak aktif dengan menghubungi Administrator melalui kanal WhatsApp resmi (<strong class="wa-number-text">6285794766692</strong>) dan menyertakan nomor laporan atau identitas akun terkait.</li>
+                </ul>
+            </div>
+
+            <!-- Tab 4: Pengaduan WhatsApp -->
+            <div id="panelHelpReport" class="info-panel" style="display:none;">
+                <h3>Layanan Bantuan &amp; Pengaduan WhatsApp</h3>
+                <p>Menemukan kendala membaca, berkas tidak dapat dibuka, kesalahan informasi katalog, atau permohonan penghapusan data / hak cipta?</p>
+                <div class="wa-info-card">
+                    <p style="margin:0 0 6px;"><strong>Nomor WhatsApp Resmi Layanan LembarLoka:</strong></p>
+                    <div class="wa-badge-number wa-number-text">6285794766692</div>
+                    <p style="margin:12px 0 6px;font-size:13.5px;color:#2e4437;font-weight:600;">
+                        Jam Operasional Layanan Aduan: Setiap Hari, Pukul 08.00 – 21.00 WIB
+                    </p>
+                    <p style="margin:0 0 16px;font-size:13px;color:#495247;">
+                        Pesan Anda dicatat ke sistem tiket aduan internal dengan ID unik dan diteruskan ke WhatsApp Administrator.
+                    </p>
+                    <button type="button" class="btn-wa-submit" id="btnOpenWaFromInfo">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        <span>Buka Layanan Pengaduan WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- MODAL 5: PANEL ADMINISTRATOR & AUDIT LOG (HANYA ADMIN) -->
+    <dialog id="adminModal" aria-labelledby="adminModalTitle">
+        <div class="modal-box modal-box-large">
+            <div class="heading">
+                <h2 id="adminModalTitle">Panel Administrasi &amp; Audit Sistem (Admin)</h2>
+                <button type="button" data-close aria-label="Tutup">×</button>
+            </div>
+            
+            <div class="admin-kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-num" id="kpiTotalBooks">0</div>
+                    <div class="kpi-label">Total Koleksi</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num" id="kpiOpenAccess">0</div>
+                    <div class="kpi-label">Terpublikasi</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num" id="kpiRestricted">0</div>
+                    <div class="kpi-label">Arsip &amp; Draf</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num" id="kpiReports">0</div>
+                    <div class="kpi-label">Laporan Masuk</div>
+                </div>
+            </div>
+
+            <div class="admin-tabs">
+                <button type="button" id="tabUserReports" class="tab-btn active">Manajemen Laporan</button>
+                <button type="button" id="tabUserMgmt" class="tab-btn">Manajemen Staf</button>
+                <button type="button" id="tabConfigMgmt" class="tab-btn">Konfigurasi Sistem</button>
+                <button type="button" id="tabArchiveMgmt" class="tab-btn">Arsip &amp; Draf</button>
+                <button type="button" id="tabAuditLogs" class="tab-btn">Audit Log</button>
+                <button type="button" id="tabBackupMgmt" class="tab-btn">Cadangan &amp; Kesehatan</button>
+            </div>
+
+            <!-- Tab 1: Manajemen Laporan & Pengaduan (Rekomendasi Klien Point 6 & 7) -->
+            <div id="panelUserReports" class="admin-panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+                    <div>
+                        <h3 style="margin:0;">Dokumentasi Laporan Pengaduan &amp; Kendala Operasional</h3>
+                        <small style="color:#666;">Mendokumentasikan aduan WhatsApp dari Pembaca maupun laporan kendala internal dari Pustakawan.</small>
+                    </div>
+                    <button type="button" class="primary" id="btnOpenAddComplaint">+ Catat Laporan Baru</button>
+                </div>
+
+                <!-- Filter Status Laporan -->
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;background:#f3efe5;padding:8px 14px;border-radius:6px;">
+                    <label for="filterComplaintStatus" style="font-weight:600;font-size:13px;">Filter Status:</label>
+                    <select id="filterComplaintStatus" style="padding:4px 8px;font-size:13px;">
+                        <option value="">Semua Status</option>
+                        <option value="Menunggu">Menunggu (Pending)</option>
+                        <option value="Diproses">Diproses (In Progress)</option>
+                        <option value="Selesai">Selesai (Resolved)</option>
+                    </select>
+                </div>
+
+                <!-- Form Tambah Laporan Manual Sub-panel -->
+                <div id="complaintFormBox" style="display:none;margin-bottom:18px;padding:16px;background:#f3efe5;border-radius:8px;border:1px solid #d4ccbd;">
+                    <h4 style="margin-top:0;">Catat Laporan / Kendala Baru</h4>
+                    <form id="adminComplaintForm">
+                        <div class="form-row-2">
+                            <label>Jenis Pelapor *:
+                                <select name="reporter_type" id="compFormReporterType" required>
+                                    <option value="Pembaca">Pembaca (Masyarakat / Publik)</option>
+                                    <option value="Pustakawan">Pustakawan (Internal)</option>
+                                </select>
+                            </label>
+                            <label>Nama Pelapor *:
+                                <input name="reporter_name" id="compFormReporterName" required placeholder="Nama pelapor / kontak WA">
+                            </label>
+                        </div>
+                        <div class="form-row-2">
+                            <label>Kategori Laporan *:
+                                <select name="category" id="compFormCategory" required>
+                                    <option value="Kendala membaca buku">Kendala membaca buku</option>
+                                    <option value="File buku tidak dapat dibuka">File buku tidak dapat dibuka</option>
+                                    <option value="Informasi koleksi tidak sesuai">Informasi koleksi tidak sesuai</option>
+                                    <option value="Kesalahan informasi katalog">Kesalahan informasi katalog</option>
+                                    <option value="Kendala pengunggahan buku">Kendala pengunggahan buku</option>
+                                    <option value="Kerusakan file PDF">Kerusakan file PDF</option>
+                                    <option value="Kendala sistem">Kendala sistem</option>
+                                    <option value="Saran dan masukan layanan">Saran dan masukan layanan</option>
+                                </select>
+                            </label>
+                            <label>Judul Buku Terkait:
+                                <input name="book_title" id="compFormBookTitle" placeholder="Judul buku (opsional jika kendala umum)">
+                            </label>
+                        </div>
+                        <label>Uraian Laporan / Pesan *:
+                            <textarea name="message" id="compFormMessage" rows="3" required placeholder="Rincian permasalahan atau pesan kendala yang diterima..."></textarea>
+                        </label>
+                        <p id="compFormMsg" role="status" style="margin:8px 0;"></p>
+                        <div style="display:flex;gap:10px;margin-top:10px;">
+                            <button type="submit" class="primary" id="btnSaveComplaint">Simpan Laporan</button>
+                            <button type="button" class="btn-secondary" id="btnCancelComplaint">Batal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="audit-table">
+                        <thead>
+                            <tr>
+                                <th>No. Laporan</th>
+                                <th>Tanggal</th>
+                                <th>Jenis Pelapor</th>
+                                <th>Kategori</th>
+                                <th>Koleksi / Subjek</th>
+                                <th>Isi Laporan</th>
+                                <th>Status</th>
+                                <th>Tindakan Admin</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTableBody">
+                            <tr><td colspan="8">Memuat data laporan...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab 2: Manajemen Staf (Hanya Admin & Pustakawan) -->
+            <div id="panelUserMgmt" class="admin-panel" style="display:none;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                    <div>
+                        <h3 style="margin:0;">Daftar Akun Pengelola Staf</h3>
+                        <small style="color:#666;">Sesuai ketentuan, hanya terdapat dua peran: Administrator dan Pustakawan.</small>
+                    </div>
+                    <button type="button" class="primary" id="btnOpenAddUser">+ Tambah Staf Baru</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="audit-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Nama Lengkap</th>
+                                <th>Email</th>
+                                <th>Peran (Role)</th>
+                                <th>Status</th>
+                                <th>Tindakan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                            <tr><td colspan="6">Memuat data staf...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Form Tambah / Edit Staf Sub-panel -->
+                <div id="userFormBox" style="display:none;margin-top:20px;padding:16px;background:#f3efe5;border-radius:8px;border:1px solid #d4ccbd;">
+                    <h4 id="userFormTitle" style="margin-top:0;">Tambah Akun Staf Baru</h4>
+                    <form id="adminUserForm">
+                        <input type="hidden" name="is_edit" id="userFormIsEdit" value="0">
+                        <div class="form-row-2">
+                            <label>Nama Lengkap *:
+                                <input name="name" id="userFormName" required placeholder="Nama lengkap staf">
+                            </label>
+                            <label>Username *:
+                                <input name="username" id="userFormUsername" required placeholder="Username (huruf kecil)">
+                            </label>
+                        </div>
+                        <div class="form-row-2">
+                            <label>Email:
+                                <input type="email" name="email" id="userFormEmail" placeholder="nama@lembarloka.internal">
+                            </label>
+                            <label>Peran (Role) *:
+                                <select name="role" id="userFormRole">
+                                    <option value="pustakawan">Pustakawan (Content Manager)</option>
+                                    <option value="admin">Administrator (Admin Sistem)</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="form-row-2">
+                            <label>Kata Sandi <small id="pwdHint">(min 8 karakter, huruf &amp; angka)</small>:
+                                <input type="password" name="password" id="userFormPassword" placeholder="Min 8 karakter (huruf &amp; angka)">
+                            </label>
+                            <label>Status Akun:
+                                <select name="status_aktif" id="userFormStatus">
+                                    <option value="active">Aktif (Dapat Masuk)</option>
+                                    <option value="inactive">Nonaktif (Diblokir)</option>
+                                </select>
+                            </label>
+                        </div>
+                        <p id="userFormMsg" role="status" style="margin:8px 0;"></p>
+                        <div style="display:flex;gap:10px;margin-top:10px;">
+                            <button type="submit" class="primary" id="btnSaveUser">Simpan Staf</button>
+                            <button type="button" class="btn-secondary" id="btnCancelUser">Batal</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab 3: Konfigurasi Sistem -->
+            <div id="panelConfigMgmt" class="admin-panel" style="display:none;">
+                <h3>Parameter Konfigurasi Sistem Utama</h3>
+                <p>Pengaturan global repositori perpustakaan (ditegakkan langsung oleh API):</p>
+                <form id="configForm" style="max-width:560px;">
+                    <label>Nama Sistem / Repositori:
+                        <input name="system_name" id="cfgSystemName" maxlength="120" value="LembarLoka Perpustakaan Digital">
+                    </label>
+                    <label>Nomor WhatsApp Layanan Resmi <small>(8–15 digit angka tanpa spasi/+)</small>:
+                        <input name="whatsapp_number" id="cfgWhatsapp" pattern="[0-9]{8,15}" value="6285794766692">
+                    </label>
+                    <label>Batas Maksimum Ukuran Unggah PDF (MB):
+                        <input type="number" name="max_upload_size_mb" id="cfgMaxUpload" min="1" max="50" value="10">
+                        <small id="cfgUploadLimitNote" style="display:block;color:#5f665a;margin-top:4px;">Catatan: Hosting gratis umumnya membatasi ukuran berkas tunggal maksimal 10 MB terlepas dari nilai PHP.</small>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;margin-top:12px;">
+                        <input type="checkbox" name="allow_guest_browse" id="cfgAllowGuest" value="1" checked>
+                        <span>Izinkan Pembaca Umum mengakses katalog dan membaca buku terbit tanpa login</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+                        <input type="checkbox" name="default_downloadable" id="cfgDefaultDownload" value="1" checked>
+                        <span>Default izinkan pengunduhan dokumen untuk unggahan koleksi baru</span>
+                    </label>
+                    <p id="configMsg" role="status" style="margin:10px 0;"></p>
+                    <button type="submit" class="primary" style="margin-top:12px;">Simpan Konfigurasi</button>
+                </form>
+            </div>
+
+            <!-- Tab 4: Arsip Dokumen -->
+            <div id="panelArchiveMgmt" class="admin-panel" style="display:none;">
+                <h3>Repositori Dokumen Diarsipkan &amp; Draf</h3>
+                <p>Dokumen dalam status ini <strong>disembunyikan dari katalog umum</strong>. Dokumen Draft harus diverifikasi hak ciptanya melalui tombol <em>Tinjau</em> sebelum diterbitkan.</p>
+                <div class="table-wrap">
+                    <table class="audit-table">
+                        <thead>
+                            <tr>
+                                <th>Judul Dokumen</th>
+                                <th>Pengarang</th>
+                                <th>Kategori</th>
+                                <th>Status</th>
+                                <th>Tindakan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="archiveTableBody">
+                            <tr><td colspan="5">Memuat dokumen arsip...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab 5: Audit Log -->
+            <div id="panelAuditLogs" class="admin-panel" style="display:none;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                    <div>
+                        <h3 style="margin:0;">Jejak Audit Sistem</h3>
+                        <small id="auditRetentionInfo" style="color:#5e675a;">Penyimpanan append-only per bulan (retensi 12 bulan).</small>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="btn-secondary" id="btnExportAuditLogs">Ekspor Audit Log (.JSON)</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="audit-table">
+                        <thead>
+                            <tr>
+                                <th>Waktu</th>
+                                <th>Aktor (Peran)</th>
+                                <th>Tindakan &amp; Hasil</th>
+                                <th>Detail Kegiatan</th>
+                                <th>IP Klien</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditTableBody">
+                            <tr><td colspan="5">Memuat jejak audit...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab 6: Backup, Restore & Kesehatan Sistem -->
+            <div id="panelBackupMgmt" class="admin-panel" style="display:none;">
+                <h3>Pencadangan, Pemulihan ZIP v2.0, &amp; Kesehatan Sistem</h3>
+                <div style="background:#f3f6f0;border:1px solid #c9dac4;border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:13px;color:#2e4437;">
+                    <strong>Cakupan Backup ZIP v2.0:</strong> Mencakup seluruh koleksi (<code>book.pdf</code>, <code>cover.jpg</code>, <code>info.json</code>), konfigurasi, daftar pengaduan, log audit bulanan, serta <code>manifest.json</code> dengan hash SHA-256 per berkas.<br>
+                    <strong>Keamanan Akun:</strong> Demi keamanan, berkas hash sandi (<code>.users.json</code>) <em>tidak dimasukkan</em> ke ZIP; ringkasan peran akun dicatat di manifest dan akun admin dibangun ulang via CLI <code>scripts/init_staff.php</code>.
+                </div>
+
+                <div class="backup-actions-box" style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;">
+                    <button type="button" class="primary" id="btnAdminExportFull">Unduh Backup Lengkap (.ZIP)</button>
+                    <button type="button" class="btn-secondary" id="btnAdminExport">Unduh Metadata Katalog (.JSON)</button>
+                    <button type="button" class="btn-secondary" id="btnAdminCheckIntegrity">Verifikasi Integritas SHA-256</button>
+                </div>
+
+                <div id="integrityResultBox" class="integrity-box" style="display:none;margin-bottom:16px;"></div>
+
+                <hr style="margin:18px 0;border:0;border-top:1px solid #dcd4c5;">
+
+                <h4>Pemulihan / Restore Sistem dari Arsip Backup ZIP v2.0</h4>
+                <p style="font-size:13px;color:#555;">Gunakan <strong>Uji Validasi (Dry-Run)</strong> terlebih dahulu untuk memeriksa whitelist struktur dan hash SHA-256 sebelum menimpa data live. Pemulihan didukung rollback otomatis bila gagal.</p>
+                <form id="restoreBackupForm" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#f8f6f0;padding:14px;border-radius:8px;border:1px solid #e0d8cb;">
+                    <input type="file" id="restoreZipFile" accept=".zip" required style="font-size:13px;">
+                    <button type="button" class="btn-secondary" id="btnValidateRestoreZip">Uji Validasi ZIP (Dry-Run)</button>
+                    <button type="submit" class="btn-subtle" id="btnSubmitRestore">Pulihkan Arsip ZIP</button>
+                </form>
+                <p id="restoreBackupMsg" role="status" style="margin:8px 0;font-size:13px;"></p>
+
+                <hr style="margin:18px 0;border:0;border-top:1px solid #dcd4c5;">
+                <h4>Status Kesehatan Server &amp; Batas Hosting</h4>
+                <div id="healthSummaryBox" class="health-grid">
+                    <p style="font-size:13px;color:#666;">Memuat diagnostik kesehatan sistem…</p>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- MODAL 6: DASBOR PUSTAKAWAN (Khusus Pustakawan) -->
+    <dialog id="curatorModal" aria-labelledby="curatorModalTitle">
+        <div class="modal-box modal-box-large">
+            <div class="heading">
+                <h2 id="curatorModalTitle">Dasbor Pengelolaan Dokumen (Pustakawan)</h2>
+                <button type="button" data-close aria-label="Tutup">×</button>
+            </div>
+            
+            <div class="curator-tabs">
+                <button type="button" id="tabCuratorStats" class="tab-btn active">Statistik Koleksi</button>
+                <button type="button" id="tabCuratorArchive" class="tab-btn">Arsip &amp; Draf</button>
+                <button type="button" id="tabCuratorReports" class="tab-btn">Laporan Masuk</button>
+                <button type="button" id="tabCuratorLaporAdmin" class="tab-btn">Laporan ke Admin (WhatsApp)</button>
+                <button type="button" id="tabCuratorBackup" class="tab-btn">Cadangan &amp; Integritas</button>
+            </div>
+
+            <!-- Panel 1: Statistik -->
+            <div id="panelCuratorStats" class="admin-panel">
+                <div class="admin-kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-num" id="curatorTotalBooks">0</div>
+                        <div class="kpi-label">Total Koleksi</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num" id="curatorPublished">0</div>
+                        <div class="kpi-label">Terpublikasi</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num" id="curatorArchived">0</div>
+                        <div class="kpi-label">Diarsipkan (Soft Delete)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num" id="curatorDraft">0</div>
+                        <div class="kpi-label">Draf Kurasi</div>
+                    </div>
+                </div>
+                <h4 style="margin:16px 0 8px;">Kategori Dokumen Terbanyak</h4>
+                <div id="curatorCategoriesList" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+            </div>
+
+            <!-- Panel 2: Arsip Dokumen Kurator -->
+            <div id="panelCuratorArchive" class="admin-panel" style="display:none;">
+                <p>Dokumen yang diarsipkan disembunyikan dari pembaca umum. Anda dapat memulihkan statusnya kapan saja.</p>
+                <div class="table-wrap">
+                    <table class="audit-table">
+                        <thead>
+                            <tr>
+                                <th>Judul Dokumen</th>
+                                <th>Kategori</th>
+                                <th>Status</th>
+                                <th>Tindakan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="curatorArchiveTableBody">
+                            <tr><td colspan="4">Memuat data arsip...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Panel 3: Laporan Pembaca -->
+            <div id="panelCuratorReports" class="admin-panel" style="display:none;">
+                <div class="table-wrap">
+                    <table class="audit-table">
+                        <thead>
+                            <tr>
+                                <th>No. Laporan</th>
+                                <th>Tanggal</th>
+                                <th>Pelapor</th>
+                                <th>Kategori</th>
+                                <th>Uraian Pesan</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="curatorReportTableBody">
+                            <tr><td colspan="6">Memuat laporan...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Panel 4: Laporan Pustakawan kepada Admin via WhatsApp (Rekomendasi Klien Point 6) -->
+            <div id="panelCuratorLaporAdmin" class="admin-panel" style="display:none;">
+                <h3>Penyampaian Laporan Operasional kepada Admin</h3>
+                <p style="font-size:13.5px;color:#555;">
+                    Sampaikan kendala teknis atau permohonan bantuan sistem langsung ke WhatsApp Admin (<strong class="wa-number-text">6285794766692</strong>). Pesan akan dicatat ke sistem dan diarahkan ke WhatsApp.
+                </p>
+                <form id="pustakawanLaporForm" style="max-width:580px;background:#f3efe5;padding:18px;border-radius:8px;border:1px solid #d4ccbd;">
+                    <label>Kategori Laporan Internal *:
+                        <select id="pustakawanCategory" required>
+                            <option value="Kendala pengunggahan buku">Kendala pengunggahan buku</option>
+                            <option value="Kerusakan file PDF">Kerusakan file PDF</option>
+                            <option value="Kesalahan metadata koleksi">Kesalahan metadata koleksi</option>
+                            <option value="Kendala sistem">Kendala sistem</option>
+                            <option value="Permintaan bantuan administrasi">Permintaan bantuan administrasi</option>
+                        </select>
+                    </label>
+                    <label>Judul Buku / Modul Terkait:
+                        <input type="text" id="pustakawanBookRef" placeholder="Nama buku atau modul yang bermasalah (opsional)">
+                    </label>
+                    <label>Uraian Permasalahan *:
+                        <textarea id="pustakawanMessage" rows="4" required placeholder="Jelaskan kendala teknis operasional yang dialami secara detail..."></textarea>
+                    </label>
+                    <p id="pustakawanMsgStatus" role="status" style="margin:8px 0;font-size:13px;"></p>
+                    <button type="submit" class="btn-wa-submit" id="btnSendPustakawanWa" style="margin-top:10px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        Kirim Laporan melalui WhatsApp
+                    </button>
+                </form>
+            </div>
+
+            <!-- Panel 5: Cadangan Data & Integritas -->
+            <div id="panelCuratorBackup" class="admin-panel" style="display:none;">
+                <p>Unduh salinan cadangan repositori atau periksa integritas SHA-256 berkas koleksi:</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+                    <button type="button" class="primary" id="btnCuratorExportFull">Unduh Backup Lengkap (.ZIP)</button>
+                    <button type="button" class="btn-secondary" id="btnCuratorExport">Unduh Metadata Saja (.JSON)</button>
+                    <button type="button" class="btn-secondary" id="btnCuratorCheckIntegrity">Verifikasi Integritas SHA-256</button>
+                </div>
+                <div id="curatorIntegrityResultBox" class="integrity-box" style="display:none;"></div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- MODAL 7: PEMBACA DOKUMEN DIGITAL (FLIPBOOK & GULIR VERTIKAL) -->
+    <dialog id="reader" aria-labelledby="reading">
+        <div class="bar">
+            <button type="button" id="exit">‹ Kembali ke rak</button>
+            <div class="reader-header-info">
+                <strong id="reading"></strong>
+                <span id="readingBadge" class="reader-badge"></span>
+            </div>
+            <div class="reader-top-controls">
+                <button type="button" id="readerModeToggle" class="btn-subtle-sm" title="Beralih Antara Mode Flipbook dan Gulir Vertikal">Mode Flipbook</button>
+                <div class="reader-zoom-group" role="group" aria-label="Perbesaran halaman">
+                    <button type="button" id="readerZoomOut" class="btn-subtle-sm" title="Perkecil Halaman" aria-label="Perkecil Halaman">−</button>
+                    <span id="readerZoomVal">100%</span>
+                    <button type="button" id="readerZoomIn" class="btn-subtle-sm" title="Perbesar Halaman" aria-label="Perbesar Halaman">+</button>
+                </div>
+                <button type="button" id="readerBookmarkList" class="btn-subtle-sm" title="Lihat Daftar Penanda Halaman">Penanda (<span id="bookmarkCount">0</span>)</button>
+                <button type="button" id="readerBookmark" class="btn-subtle-sm" title="Tandai Halaman Ini">Bookmark</button>
+                <button type="button" id="sound" aria-pressed="true">Suara aktif</button>
+                <button type="button" id="readerFullscreen" title="Layar Penuh (F11)">Layar Penuh</button>
+            </div>
+        </div>
+
+        <div id="stage">
+            <div id="book" tabindex="0" aria-label="Halaman buku. Gunakan tombol panah atau tarik sudut halaman."></div>
+            <div id="scrollContainer" style="display:none;" tabindex="0" aria-label="Mode Gulir Vertikal"></div>
+
+            <!-- Popover Daftar Bookmark -->
+            <div id="bookmarkDrawer" class="bookmark-drawer" style="display:none;">
+                <div class="bookmark-drawer-header">
+                    <h4 style="margin:0;font-size:14px;color:#244d3e;">Penanda Halaman (Bookmarks)</h4>
+                    <button type="button" id="closeBookmarkDrawer" class="btn-subtle-sm" aria-label="Tutup">×</button>
+                </div>
+                <div id="bookmarkListItems" class="bookmark-list-items"></div>
+            </div>
+        </div>
+
+        <div class="nav" id="readerNav">
+            <button id="prev" aria-label="Halaman sebelumnya">←</button>
+            <div class="reader-jump-box">
+                <span id="position" role="status">Memuat buku…</span>
+                <label for="jumpPageInput" class="sr-only">Lompat ke Halaman</label>
+                <input type="number" id="jumpPageInput" min="1" placeholder="Hal" title="Ketik nomor halaman lalu tekan Enter">
+                <button type="button" id="jumpPageBtn" class="btn-subtle-sm">Lompat</button>
+            </div>
+            <button id="next" aria-label="Halaman berikutnya">→</button>
+        </div>
+    </dialog>
+
+    <script type="module" src="./assets/app.js"></script>
+</body>
+
+</html>
