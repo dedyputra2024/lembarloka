@@ -42,43 +42,6 @@
 
 ---
 
-## 🚀 Panduan Memulai Cepat (Local Development)
-
-### 1. Prasyarat
-- PHP 8.1 atau lebih tinggi dengan ekstensi aktif:
-  - `fileinfo`
-  - `gd`
-  - `zip`
-  - `openssl`
-- Web server (Laragon, XAMPP, atau PHP Built-in Server).
-
-### 2. Instalasi
-Clone repositori ke direktori web server Anda:
-```bash
-git clone https://github.com/username-kamu/lembarloka.git
-cd lembarloka
-```
-
-### 3. Inisialisasi Akun Staf (Admin & Pustakawan)
-Sistem LembarLoka tidak menyertakan password hardcoded di dalam repositori. Jalankan perintah CLI berikut untuk membuat akun awal:
-
-```bash
-# Inisialisasi akun Administrator
-php scripts/init_staff.php --username=admin --role=admin --name="Admin Perpustakaan" --password=PasswordKuat2026
-
-# Inisialisasi akun Pustakawan
-php scripts/init_staff.php --username=pustakawan --role=pustakawan --name="Pustakawan Kurator" --password=PasswordPustaka2026
-```
-
-### 4. Menjalankan Server Lokal
-Jika menggunakan server bawaan PHP:
-```bash
-php -S 127.0.0.1:8000
-```
-Buka peramban Anda di `http://127.0.0.1:8000`.
-
----
-
 ## 🧪 Pengujian Otomatis (*Automated Staging Tests*)
 
 LembarLoka dilengkapi dengan *test suite* mandiri yang menguji integritas API, keamanan autentikasi, serta siklus hidup dokumen secara terisolasi tanpa memengaruhi data produksi lokal:
