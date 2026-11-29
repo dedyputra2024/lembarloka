@@ -130,6 +130,10 @@
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
                         <span>Informasi &amp; Privasi</span>
                     </button>
+                    <button type="button" class="nav-btn" id="navA11yBtn" title="Buka Panel Aksesibilitas Disabilitas" aria-haspopup="dialog" aria-expanded="false">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>
+                        <span>Aksesibilitas</span>
+                    </button>
                 </nav>
 
                 <div class="auth-user-bar">
@@ -272,6 +276,130 @@
             </div>
         </footer>
     </div><!-- /#mainApp -->
+
+    <!-- FLOATING ACCESSIBILITY BUTTON (DISABILITAS) -->
+    <button type="button" class="a11y-floating-btn" id="a11yFloatingBtn" aria-label="Buka Pengaturan Aksesibilitas Disabilitas" title="Pengaturan Aksesibilitas (Disabilitas)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="4" r="2"/>
+            <path d="m18 19 1-7-6 1"/>
+            <path d="m5 8 3-3 5.5 3-2.36 3.5"/>
+            <path d="M4.24 14.5a5 5 0 0 0 6.88 6"/>
+            <path d="M13.76 17.5a5 5 0 0 0-6.88-6"/>
+        </svg>
+        <span class="sr-only">Aksesibilitas</span>
+    </button>
+
+    <!-- MODAL / DIALOG FITUR AKSESIBILITAS DISABILITAS -->
+    <dialog id="a11yModal" aria-labelledby="a11yModalTitle">
+        <div class="modal-box" style="max-width:560px;">
+            <div class="heading">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="background:#244d3e;color:#fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>
+                    </div>
+                    <h2 id="a11yModalTitle" style="margin:0;font-size:20px;">Pusat Aksesibilitas Disabilitas</h2>
+                </div>
+                <button type="button" data-close aria-label="Tutup Panel Aksesibilitas">×</button>
+            </div>
+            
+            <p style="font-size:13.5px;color:#555;margin-top:0;">
+                Sesuaikan tampilan dan alat bantu membaca LembarLoka sesuai kebutuhan visual, disleksia, motorik, maupun bantuan suara pembaca teks.
+            </p>
+
+            <div class="a11y-grid">
+                <!-- 1. Skala Ukuran Teks -->
+                <div class="a11y-card">
+                    <div class="a11y-card-header">
+                        <strong>Ukuran Teks (Font Size)</strong>
+                        <span id="a11yFontSizeLabel" class="a11y-badge">Normal (100%)</span>
+                    </div>
+                    <div class="a11y-btn-group">
+                        <button type="button" class="btn-a11y-opt" id="btnFontDec" aria-label="Perkecil Ukuran Teks">A−</button>
+                        <button type="button" class="btn-a11y-opt" id="btnFontReset" aria-label="Reset Ukuran Teks Normal">Normal</button>
+                        <button type="button" class="btn-a11y-opt" id="btnFontInc" aria-label="Perbesar Ukuran Teks">A+</button>
+                    </div>
+                </div>
+
+                <!-- 2. Kontras Warna & Tema Ramah Mata -->
+                <div class="a11y-card">
+                    <div class="a11y-card-header">
+                        <strong>Mode Kontras &amp; Warna Visual</strong>
+                    </div>
+                    <div class="a11y-theme-grid">
+                        <button type="button" class="btn-a11y-theme active" data-theme="default">Default</button>
+                        <button type="button" class="btn-a11y-theme" data-theme="high-contrast">Kontras Tinggi (Gelap)</button>
+                        <button type="button" class="btn-a11y-theme" data-theme="yellow-black">Kuning &amp; Hitam</button>
+                        <button type="button" class="btn-a11y-theme" data-theme="sepia">Lembut (Sepia)</button>
+                    </div>
+                </div>
+
+                <!-- 3. Font Khusus Disleksia & Spasi -->
+                <div class="a11y-card">
+                    <div class="a11y-card-header">
+                        <strong>Keterbacaan Huruf (Disleksia)</strong>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+                        <label class="a11y-checkbox-row">
+                            <input type="checkbox" id="chkDyslexicFont">
+                            <span>Aktifkan Font Ramah Disleksia (OpenDyslexic / Sans Jelas)</span>
+                        </label>
+                        <label class="a11y-checkbox-row">
+                            <input type="checkbox" id="chkLineSpacing">
+                            <span>Perlebar Jarak Antar Baris &amp; Huruf (Spasi Luas)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 4. Panduan Membaca & Kursor Besar -->
+                <div class="a11y-card">
+                    <div class="a11y-card-header">
+                        <strong>Alat Bantu Fokus &amp; Navigasi</strong>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+                        <label class="a11y-checkbox-row">
+                            <input type="checkbox" id="chkReadingRuler">
+                            <span>Garis Pandu Membaca (Reading Ruler Garis Horizon)</span>
+                        </label>
+                        <label class="a11y-checkbox-row">
+                            <input type="checkbox" id="chkLargeCursor">
+                            <span>Kursor Penunjuk Besar &amp; Kontras</span>
+                        </label>
+                        <label class="a11y-checkbox-row">
+                            <input type="checkbox" id="chkHighlightLinks">
+                            <span>Sorot &amp; Garis Bawahi Semua Tautan / Tombol</span>
+                        </label>
+                        <label class="a11y-checkbox-row">
+                            <input type="checkbox" id="chkReducedMotion">
+                            <span>Hentikan Semua Animasi / Transisi (Reduced Motion)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 5. Pembaca Teks Suara (Text-to-Speech) -->
+                <div class="a11y-card">
+                    <div class="a11y-card-header">
+                        <strong>Pembaca Layar Teks ke Suara (TTS)</strong>
+                        <span id="ttsStatusBadge" class="a11y-badge" style="background:#dfe9e2;color:#1e4331;">Siap</span>
+                    </div>
+                    <p style="font-size:12.5px;color:#666;margin:4px 0 10px;">
+                        Sorot teks apa pun di layar atau tekan tombol di bawah untuk membacakan ringkasan koleksi atau panduan halaman dalam bahasa Indonesia.
+                    </p>
+                    <div class="a11y-btn-group">
+                        <button type="button" class="btn-subtle-sm" id="btnTtsReadPage">🔊 Bacakan Ringkasan Halaman</button>
+                        <button type="button" class="btn-subtle-sm" id="btnTtsStop" style="background:#853737;color:#fff;border-color:#853737;">⏹ Hentikan Suara</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid #ded9cb;">
+                <button type="button" class="btn-subtle" id="btnA11yResetAll">Kembalikan ke Standar</button>
+                <button type="button" class="primary" data-close>Selesai &amp; Tutup</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Reading Ruler Line Guide Element -->
+    <div id="readingRuler" class="reading-ruler" style="display:none;" aria-hidden="true"></div>
 
     <!-- FLOATING WHATSAPP BUTTON (AKSESIBEL VIA KEYBOARD) -->
     <button type="button" class="wa-floating-btn" id="waFloatingBtn" aria-label="Buka formulir layanan pengaduan WhatsApp (08.00 sampai 21.00 WIB)">
@@ -1069,6 +1197,7 @@
                 </div>
                 <button type="button" id="readerBookmarkList" class="btn-subtle-sm" title="Lihat Daftar Penanda Halaman">Penanda (<span id="bookmarkCount">0</span>)</button>
                 <button type="button" id="readerBookmark" class="btn-subtle-sm" title="Tandai Halaman Ini">Bookmark</button>
+                <button type="button" id="readerSpeakBtn" class="btn-subtle-sm" title="Bacakan Teks Halaman Ini dengan Suara (TTS)" aria-label="Bacakan Teks Halaman dengan Suara">🔊 Baca Suara</button>
                 <button type="button" id="sound" aria-pressed="true">Suara aktif</button>
                 <button type="button" id="readerFullscreen" title="Layar Penuh (F11)">Layar Penuh</button>
             </div>

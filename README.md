@@ -1,6 +1,7 @@
 # 📚 LembarLoka - Perpustakaan Digital & Tata Kelola Dokumen Interaktif
 
 [![PHP Version](https://img.shields.io/badge/PHP-8.1%2B-blue.svg)](https://www.php.net/)
+[![Accessibility](https://img.shields.io/badge/Accessibility-WCAG%202.1%20AA-orange.svg)](#-4-fitur-aksesibilitas-inklusif-disabilitas)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Security Audited](https://img.shields.io/badge/Security-Hardened%20%26%20Audited-success.svg)](#keamanan--tata-kelola)
 [![Tests Passing](https://img.shields.io/badge/Tests-14%2F14%20Passed-brightgreen.svg)](tests/run_tests.php)
@@ -29,6 +30,17 @@
 - **Atomic File Lock:** Seluruh mutasi metadata data lokal menggunakan penguncian berkas `.lock` (`flock(LOCK_EX)`) demi mencegah *race condition*.
 - **Audit Log Append-Only:** Seluruh aktivitas operasional dan insiden keamanan dicatat secara otomatis dalam format log bulanan NDJSON yang dapat diekspor.
 - **Rate Limiting:** Proteksi serangan *brute force* pada login staf dan spam formulir pengaduan pembaca.
+
+### ♿ 4. Fitur Aksesibilitas Inklusif (Disabilitas & Ramah Baca)
+- **Skala Ukuran Teks Fleksibel:** Pengaturan perbesaran teks dinamis (Kecil, Normal 100%, Besar 120%, hingga Sangat Besar 140%).
+- **Mode Kontras Tinggi & Tema Visual:** Pilihan tema ramah mata dan disabilitas visual: *Default*, *Kontras Tinggi (Hitam/Hijau)*, *Kuning & Hitam*, serta *Sepia Lembut*.
+- **Font Ramah Disleksia (Dyslexic-Friendly):** Opsi pergantian tipografi dengan huruf berbobot bawah khusus dan perluasan spasi antarbaris untuk mempermudah pembaca disleksia.
+- **Alat Bantu Fokus & Navigasi:** 
+  - *Reading Ruler (Garis Pandu Horizon)* yang mengikuti kursor untuk menjaga fokus membaca baris demi baris.
+  - *Kursor Penunjuk Besar & Kontras* untuk pengguna dengan keterbatasan motorik atau visual.
+  - *Penyorot Tautan & Tombol* dengan garis bawah kontras tinggi.
+  - *Reduced Motion Support* untuk mencegah pusing atau kejang fotosensitif akibat animasi.
+- **Screen Reader Suara (Text-to-Speech / TTS):** Pembaca suara sintetis bahasa Indonesia terintegrasi untuk mendengarkan ringkasan katalog maupun halaman buku secara langsung.
 
 ---
 

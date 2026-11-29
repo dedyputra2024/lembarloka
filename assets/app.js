@@ -2379,6 +2379,275 @@ async function openBook(book) {
 }
 
 // -------------------------------------------------------------
+// PUSAT FITUR AKSESIBILITAS DISABILITAS & TEXT-TO-SPEECH (TTS)
+// (WCAG 2.1 AA Compliant: Font Sizing, High Contrast, Dyslexic Font,
+// Reading Ruler, Large Cursor, Speech Synthesis Screen Reader)
+// -------------------------------------------------------------
+
+const A11Y_STORAGE_KEY = 'lembarloka.a11y.settings';
+let a11ySettings = {
+  fontSize: 'normal', // small, normal, large, xlarge
+  theme: 'default',   // default, high-contrast, yellow-black, sepia
+  dyslexicFont: false,
+  lineSpacing: false,
+  readingRuler: false,
+  largeCursor: false,
+  highlightLinks: false,
+  reducedMotion: false
+};
+
+try {
+  const savedA11y = localStorage.getItem(A11Y_STORAGE_KEY);
+  if (savedA11y) {
+    a11ySettings = {...a11ySettings, ...JSON.parse(savedA11y)};
+  }
+} catch (e) {
+  console.warn('Gagal membaca preferensi aksesibilitas:', e);
+}
+
+function saveA11ySettings() {
+  try {
+    localStorage.setItem(A11Y_STORAGE_KEY, JSON.stringify(a11ySettings));
+  } catch {}
+}
+
+function applyA11ySettings() {
+  const b = document.body;
+  if (!b) return;
+
+  // 1. Skala Font
+  b.classList.remove('a11y-font-small', 'a11y-font-large', 'a11y-font-xlarge');
+  if (a11ySettings.fontSize === 'small') b.classList.add('a11y-font-small');
+  else if (a11ySettings.fontSize === 'large') b.classList.add('a11y-font-large');
+  else if (a11ySettings.fontSize === 'xlarge') b.classList.add('a11y-font-xlarge');
+
+  const lbl = $('a11yFontSizeLabel');
+  if (lbl) {
+    const textMap = {small: 'Kecil (85%)', normal: 'Normal (100%)', large: 'Besar (120%)', xlarge: 'Sangat Besar (140%)'};
+    lbl.textContent = textMap[a11ySettings.fontSize] || 'Normal (100%)';
+  }
+
+  // 2. Tema Kontras
+  b.classList.remove('a11y-theme-high-contrast', 'a11y-theme-yellow-black', 'a11y-theme-sepia');
+  if (a11ySettings.theme === 'high-contrast') b.classList.add('a11y-theme-high-contrast');
+  else if (a11ySettings.theme === 'yellow-black') b.classList.add('a11y-theme-yellow-black');
+  else if (a11ySettings.theme === 'sepia') b.classList.add('a11y-theme-sepia');
+
+  document.querySelectorAll('.btn-a11y-theme').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.theme === a11ySettings.theme);
+  });
+
+  // 3. Opsi Boolean
+  b.classList.toggle('a11y-dyslexic-font', !!a11ySettings.dyslexicFont);
+  if ($('chkDyslexicFont')) $('chkDyslexicFont').checked = !!a11ySettings.dyslexicFont;
+
+  b.classList.toggle('a11y-line-spacing', !!a11ySettings.lineSpacing);
+  if ($('chkLineSpacing')) $('chkLineSpacing').checked = !!a11ySettings.lineSpacing;
+
+  b.classList.toggle('a11y-large-cursor', !!a11ySettings.largeCursor);
+  if ($('chkLargeCursor')) $('chkLargeCursor').checked = !!a11ySettings.largeCursor;
+
+  b.classList.toggle('a11y-highlight-links', !!a11ySettings.highlightLinks);
+  if ($('chkHighlightLinks')) $('chkHighlightLinks').checked = !!a11ySettings.highlightLinks;
+
+  b.classList.toggle('a11y-reduced-motion', !!a11ySettings.reducedMotion);
+  if ($('chkReducedMotion')) $('chkReducedMotion').checked = !!a11ySettings.reducedMotion;
+
+  // Reading ruler
+  const ruler = $('readingRuler');
+  if (ruler) {
+    ruler.style.display = a11ySettings.readingRuler ? 'block' : 'none';
+  }
+  if ($('chkReadingRuler')) $('chkReadingRuler').checked = !!a11ySettings.readingRuler;
+
+  saveA11ySettings();
+}
+
+// Event Tracking untuk Reading Ruler Mengikuti Posisi Kursor
+window.addEventListener('mousemove', e => {
+  if (!a11ySettings.readingRuler) return;
+  const ruler = $('readingRuler');
+  if (ruler) {
+    ruler.style.top = `${e.clientY}px`;
+  }
+});
+
+// Kontrol Skala Font
+if ($('btnFontInc')) {
+  $('btnFontInc').onclick = () => {
+    if (a11ySettings.fontSize === 'small') a11ySettings.fontSize = 'normal';
+    else if (a11ySettings.fontSize === 'normal') a11ySettings.fontSize = 'large';
+    else if (a11ySettings.fontSize === 'large') a11ySettings.fontSize = 'xlarge';
+    applyA11ySettings();
+  };
+}
+if ($('btnFontDec')) {
+  $('btnFontDec').onclick = () => {
+    if (a11ySettings.fontSize === 'xlarge') a11ySettings.fontSize = 'large';
+    else if (a11ySettings.fontSize === 'large') a11ySettings.fontSize = 'normal';
+    else if (a11ySettings.fontSize === 'normal') a11ySettings.fontSize = 'small';
+    applyA11ySettings();
+  };
+}
+if ($('btnFontReset')) {
+  $('btnFontReset').onclick = () => {
+    a11ySettings.fontSize = 'normal';
+    applyA11ySettings();
+  };
+}
+
+// Kontrol Pilihan Tema
+document.querySelectorAll('.btn-a11y-theme').forEach(btn => {
+  btn.onclick = () => {
+    a11ySettings.theme = btn.dataset.theme || 'default';
+    applyA11ySettings();
+  };
+});
+
+// Kontrol Checkbox Fitur Aksesibilitas
+if ($('chkDyslexicFont')) {
+  $('chkDyslexicFont').onchange = e => {
+    a11ySettings.dyslexicFont = e.target.checked;
+    applyA11ySettings();
+  };
+}
+if ($('chkLineSpacing')) {
+  $('chkLineSpacing').onchange = e => {
+    a11ySettings.lineSpacing = e.target.checked;
+    applyA11ySettings();
+  };
+}
+if ($('chkReadingRuler')) {
+  $('chkReadingRuler').onchange = e => {
+    a11ySettings.readingRuler = e.target.checked;
+    applyA11ySettings();
+  };
+}
+if ($('chkLargeCursor')) {
+  $('chkLargeCursor').onchange = e => {
+    a11ySettings.largeCursor = e.target.checked;
+    applyA11ySettings();
+  };
+}
+if ($('chkHighlightLinks')) {
+  $('chkHighlightLinks').onchange = e => {
+    a11ySettings.highlightLinks = e.target.checked;
+    applyA11ySettings();
+  };
+}
+if ($('chkReducedMotion')) {
+  $('chkReducedMotion').onchange = e => {
+    a11ySettings.reducedMotion = e.target.checked;
+    applyA11ySettings();
+  };
+}
+
+// Reset Semua Fitur Aksesibilitas
+if ($('btnA11yResetAll')) {
+  $('btnA11yResetAll').onclick = () => {
+    a11ySettings = {
+      fontSize: 'normal',
+      theme: 'default',
+      dyslexicFont: false,
+      lineSpacing: false,
+      readingRuler: false,
+      largeCursor: false,
+      highlightLinks: false,
+      reducedMotion: false
+    };
+    stopSpeech();
+    applyA11ySettings();
+  };
+}
+
+// Tombol Pembuka Modal Aksesibilitas (Nav & Floating Button)
+if ($('navA11yBtn')) {
+  $('navA11yBtn').onclick = () => openManagedDialog($('a11yModal'));
+}
+if ($('a11yFloatingBtn')) {
+  $('a11yFloatingBtn').onclick = () => openManagedDialog($('a11yModal'));
+}
+
+// -------------------------------------------------------------
+// TEXT-TO-SPEECH (TTS) PEMBACA LAYAR SUARA
+// -------------------------------------------------------------
+
+function speakText(text) {
+  if (!('speechSynthesis' in window)) {
+    alert('Peramban Anda belum mendukung fitur sintesis suara (SpeechSynthesis).');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  if (!text || !text.trim()) return;
+
+  const utter = new SpeechSynthesisUtterance(text.trim());
+  utter.lang = 'id-ID';
+  utter.rate = 0.95;
+
+  const badge = $('ttsStatusBadge');
+  if (badge) {
+    badge.textContent = 'Membacakan…';
+    badge.style.background = '#ffeb3b';
+    badge.style.color = '#000';
+  }
+
+  utter.onend = () => {
+    if (badge) {
+      badge.textContent = 'Selesai';
+      badge.style.background = '#dfe9e2';
+      badge.style.color = '#1e4331';
+    }
+  };
+  utter.onerror = () => {
+    if (badge) {
+      badge.textContent = 'Gagal';
+      badge.style.background = '#ffcdd2';
+      badge.style.color = '#b71c1c';
+    }
+  };
+
+  window.speechSynthesis.speak(utter);
+}
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const badge = $('ttsStatusBadge');
+    if (badge) {
+      badge.textContent = 'Siap';
+      badge.style.background = '#dfe9e2';
+      badge.style.color = '#1e4331';
+    }
+  }
+}
+
+if ($('btnTtsStop')) $('btnTtsStop').onclick = stopSpeech;
+
+if ($('btnTtsReadPage')) {
+  $('btnTtsReadPage').onclick = () => {
+    const title = 'Selamat datang di Perpustakaan Digital LembarLoka.';
+    const info = document.getElementById('announcement')?.innerText || '';
+    const stats = `Terdapat ${books.length} koleksi digital yang dapat Anda baca secara bebas tanpa login.`;
+    speakText(`${title}. ${info}. ${stats}`);
+  };
+}
+
+if ($('readerSpeakBtn')) {
+  $('readerSpeakBtn').onclick = () => {
+    if (!active || !active.book) return;
+    const bk = active.book;
+    const curP = (active.index || 0) + 1;
+    const totalP = active.doc?.numPages || 1;
+    const desc = bk.abstract ? `Ringkasan: ${bk.abstract}` : `Karya oleh ${bk.creator || 'Penulis'}.`;
+    const ttsText = `Anda sedang membaca buku berjudul ${bk.title}. Halaman ${curP} dari ${totalP} halaman. ${desc}`;
+    speakText(ttsText);
+  };
+}
+
+// Terapkan pengaturan saat inisialisasi awal
+applyA11ySettings();
+
+// -------------------------------------------------------------
 // INISIALISASI AWAL APLIKASI
 // -------------------------------------------------------------
 checkAuthStatus();

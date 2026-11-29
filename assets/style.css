@@ -1146,3 +1146,309 @@ footer{border-top:1px solid #ded9cb;background:#fcfaf4;margin-top:40px;padding:2
     }
 }
 
+/* =============================================================
+   PUSAT FITUR AKSESIBILITAS DISABILITAS & RAMAH KETERBACAAN
+   (Font Scaling, High Contrast, Dyslexic Font, Reading Ruler, TTS)
+   ============================================================= */
+
+/* Tombol Aksesibilitas Mengambang (Floating Action Button) */
+.a11y-floating-btn {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 999;
+    background: #244d3e;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.a11y-floating-btn:hover {
+    transform: scale(1.08);
+    background: #17382d;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+.a11y-floating-btn:focus-visible {
+    outline: 3px solid #ffcc00;
+    outline-offset: 3px;
+}
+
+/* Grid & Komponen Pusat Aksesibilitas */
+.a11y-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 10px;
+}
+.a11y-card {
+    background: #ffffff;
+    border: 1px solid #dfd8ca;
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+.a11y-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    color: #244d3e;
+}
+.a11y-badge {
+    background: #eef4ea;
+    border: 1px solid #c8dcc2;
+    color: #23422e;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 12px;
+}
+.a11y-btn-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.btn-a11y-opt {
+    flex: 1;
+    min-width: 60px;
+    padding: 7px 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    background: #f7f4ec;
+    border: 1px solid #c9c1b0;
+    color: #24392f;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all .16s ease;
+}
+.btn-a11y-opt:hover {
+    background: #ebe4d6;
+    border-color: #244d3e;
+}
+.a11y-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+.btn-a11y-theme {
+    padding: 8px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all .16s ease;
+}
+.btn-a11y-theme[data-theme="default"] {
+    background: #f8f5ee;
+    color: #24392f;
+    border-color: #d6cebe;
+}
+.btn-a11y-theme[data-theme="high-contrast"] {
+    background: #000000;
+    color: #00ff66;
+    border-color: #00ff66;
+}
+.btn-a11y-theme[data-theme="yellow-black"] {
+    background: #000000;
+    color: #ffff00;
+    border-color: #ffff00;
+}
+.btn-a11y-theme[data-theme="sepia"] {
+    background: #f4ecd8;
+    color: #5b4636;
+    border-color: #d5c3a5;
+}
+.btn-a11y-theme.active {
+    box-shadow: 0 0 0 2px #244d3e, 0 2px 8px rgba(0,0,0,0.2);
+}
+.a11y-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #2e3d34;
+    cursor: pointer;
+}
+.a11y-checkbox-row input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+    accent-color: #244d3e;
+}
+
+/* Garis Pandu Membaca (Reading Ruler) */
+.reading-ruler {
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 38px;
+    background: rgba(255, 235, 59, 0.28);
+    border-top: 2px solid #fbc02d;
+    border-bottom: 2px solid #fbc02d;
+    pointer-events: none;
+    z-index: 99999;
+    box-shadow: 0 0 100vh 100vw rgba(0, 0, 0, 0.12);
+    transform: translateY(-50%);
+}
+
+/* Modifikasi Gaya Aksesibilitas Pada Root / Body */
+
+/* 1. Skala Font */
+body.a11y-font-large {
+    font-size: 18px !important;
+}
+body.a11y-font-xlarge {
+    font-size: 21px !important;
+}
+body.a11y-font-small {
+    font-size: 14px !important;
+}
+
+/* 2. Mode Kontras Tinggi Gelap (High Contrast Green/Black) */
+body.a11y-theme-high-contrast {
+    background: #0d0d0d !important;
+    color: #ffffff !important;
+}
+body.a11y-theme-high-contrast header,
+body.a11y-theme-high-contrast .filters-panel,
+body.a11y-theme-high-contrast .card,
+body.a11y-theme-high-contrast dialog,
+body.a11y-theme-high-contrast .modal-box,
+body.a11y-theme-high-contrast .a11y-card,
+body.a11y-theme-high-contrast .sidebar-card,
+body.a11y-theme-high-contrast footer {
+    background: #171717 !important;
+    color: #ffffff !important;
+    border-color: #3b3b3b !important;
+}
+body.a11y-theme-high-contrast .primary,
+body.a11y-theme-high-contrast .nav-btn.active,
+body.a11y-theme-high-contrast .search-input-group button {
+    background: #00cc55 !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
+}
+body.a11y-theme-high-contrast a,
+body.a11y-theme-high-contrast .card-title {
+    color: #4ce68a !important;
+}
+body.a11y-theme-high-contrast input,
+body.a11y-theme-high-contrast select,
+body.a11y-theme-high-contrast textarea {
+    background: #222222 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+/* 3. Mode Kuning & Hitam (Yellow / Black) */
+body.a11y-theme-yellow-black {
+    background: #000000 !important;
+    color: #ffff00 !important;
+}
+body.a11y-theme-yellow-black * {
+    border-color: #ffff00 !important;
+}
+body.a11y-theme-yellow-black header,
+body.a11y-theme-yellow-black .filters-panel,
+body.a11y-theme-yellow-black .card,
+body.a11y-theme-yellow-black dialog,
+body.a11y-theme-yellow-black .modal-box,
+body.a11y-theme-yellow-black .a11y-card,
+body.a11y-theme-yellow-black .sidebar-card,
+body.a11y-theme-yellow-black footer {
+    background: #000000 !important;
+    color: #ffff00 !important;
+}
+body.a11y-theme-yellow-black .primary,
+body.a11y-theme-yellow-black .nav-btn.active,
+body.a11y-theme-yellow-black .search-input-group button,
+body.a11y-theme-yellow-black button {
+    background: #111111 !important;
+    color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+}
+body.a11y-theme-yellow-black a,
+body.a11y-theme-yellow-black .card-title,
+body.a11y-theme-yellow-black h1,
+body.a11y-theme-yellow-black h2,
+body.a11y-theme-yellow-black h3 {
+    color: #ffff33 !important;
+}
+body.a11y-theme-yellow-black input,
+body.a11y-theme-yellow-black select,
+body.a11y-theme-yellow-black textarea {
+    background: #111111 !important;
+    color: #ffff00 !important;
+}
+
+/* 4. Mode Sepia Lembut */
+body.a11y-theme-sepia {
+    background: #f5eedb !important;
+    color: #433324 !important;
+}
+body.a11y-theme-sepia header,
+body.a11y-theme-sepia .filters-panel,
+body.a11y-theme-sepia .card,
+body.a11y-theme-sepia dialog,
+body.a11y-theme-sepia .modal-box,
+body.a11y-theme-sepia .a11y-card,
+body.a11y-theme-sepia .sidebar-card,
+body.a11y-theme-sepia footer {
+    background: #faebd7 !important;
+    color: #433324 !important;
+    border-color: #d8c7ad !important;
+}
+body.a11y-theme-sepia .primary,
+body.a11y-theme-sepia .nav-btn.active {
+    background: #6a4c28 !important;
+    color: #ffffff !important;
+}
+
+/* 5. Font Ramah Disleksia */
+body.a11y-dyslexic-font,
+body.a11y-dyslexic-font * {
+    font-family: 'Comic Sans MS', 'Trebuchet MS', 'Verdana', sans-serif !important;
+    letter-spacing: 0.05em !important;
+    word-spacing: 0.1em !important;
+}
+
+/* 6. Spasi Luas Antar Baris & Huruf */
+body.a11y-line-spacing,
+body.a11y-line-spacing * {
+    line-height: 1.85 !important;
+    letter-spacing: 0.04em !important;
+}
+
+/* 7. Sorot Tautan & Tombol */
+body.a11y-highlight-links a,
+body.a11y-highlight-links button {
+    text-decoration: underline !important;
+    outline: 2px dashed #ff9900 !important;
+    outline-offset: 2px !important;
+}
+
+/* 8. Kursor Penunjuk Besar */
+body.a11y-large-cursor,
+body.a11y-large-cursor * {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="%23244d3e" stroke="%23ffffff" stroke-width="2"><polygon points="3 3 10 21 14 14 21 10 3 3"/></svg>'), auto !important;
+}
+
+/* 9. Mode Reduced Motion Paksa */
+body.a11y-reduced-motion *,
+body.a11y-reduced-motion *::before,
+body.a11y-reduced-motion *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+}
+
+
