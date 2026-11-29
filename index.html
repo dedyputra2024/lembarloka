@@ -299,7 +299,7 @@
                     </div>
                     <h2 id="a11yModalTitle" style="margin:0;font-size:20px;">Pusat Aksesibilitas Disabilitas</h2>
                 </div>
-                <button type="button" data-close aria-label="Tutup Panel Aksesibilitas">×</button>
+                <button type="button" data-close onclick="document.getElementById('a11yModal').close()" aria-label="Tutup Panel Aksesibilitas">×</button>
             </div>
             
             <p style="font-size:13.5px;color:#555;margin-top:0;">
@@ -393,7 +393,7 @@
 
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid #ded9cb;">
                 <button type="button" class="btn-subtle" id="btnA11yResetAll">Kembalikan ke Standar</button>
-                <button type="button" class="primary" data-close>Selesai &amp; Tutup</button>
+                <button type="button" class="primary" data-close onclick="document.getElementById('a11yModal').close()">Selesai &amp; Tutup</button>
             </div>
         </div>
     </dialog>
@@ -1229,7 +1229,7 @@
         </div>
     </dialog>
 
-    <script type="module" src="./assets/app.js"></script>
+    <script type="module" src="./assets/app.js?v=20261129b"></script>
 </body>
 
 </html>
