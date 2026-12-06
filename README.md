@@ -1,9 +1,12 @@
 # 📚 LembarLoka - Perpustakaan Digital & Tata Kelola Dokumen Interaktif
 
 [![PHP Version](https://img.shields.io/badge/PHP-8.1%2B-blue.svg)](https://www.php.net/)
-[![Accessibility](https://img.shields.io/badge/Accessibility-WCAG%202.1%20AA-orange.svg)](#-4-fitur-aksesibilitas-inklusif-disabilitas)
+[![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Accessibility](https://img.shields.io/badge/Accessibility-WCAG%202.1%20AA-orange.svg)](#-4-fitur-aksesibilitas-inklusif-disabilitas--ramah-baca)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Security Audited](https://img.shields.io/badge/Security-Hardened%20%26%20Audited-success.svg)](#keamanan--tata-kelola)
+[![Security Audited](https://img.shields.io/badge/Security-Hardened%20%26%20Audited-success.svg)](#-3-arsitektur-keamanan-teruji-hardened-security)
 [![Tests Passing](https://img.shields.io/badge/Tests-14%2F14%20Passed-brightgreen.svg)](tests/run_tests.php)
 
 > **LembarLoka** adalah platform web perpustakaan digital modern yang dirancang untuk menyajikan koleksi buku digital interaktif langsung di peramban (tanpa aplikasi tambahan), dengan penegakan tata kelola hak cipta yang ketat (*Draft-First Curation*) serta arsitektur keamanan tingkat enterprise.
@@ -35,7 +38,7 @@
 - **Skala Ukuran Teks Fleksibel:** Pengaturan perbesaran teks dinamis (Kecil, Normal 100%, Besar 120%, hingga Sangat Besar 140%).
 - **Mode Kontras Tinggi & Tema Visual:** Pilihan tema ramah mata dan disabilitas visual: *Default*, *Kontras Tinggi (Hitam/Hijau)*, *Kuning & Hitam*, serta *Sepia Lembut*.
 - **Font Ramah Disleksia (Dyslexic-Friendly):** Opsi pergantian tipografi dengan huruf berbobot bawah khusus dan perluasan spasi antarbaris untuk mempermudah pembaca disleksia.
-- **Alat Bantu Fokus & Navigasi:** 
+- **Alat Bantu Fokus & Navigasi:**
   - *Reading Ruler (Garis Pandu Horizon)* yang mengikuti kursor untuk menjaga fokus membaca baris demi baris.
   - *Kursor Penunjuk Besar & Kontras* untuk pengguna dengan keterbatasan motorik atau visual.
   - *Penyorot Tautan & Tombol* dengan garis bawah kontras tinggi.
@@ -46,11 +49,58 @@
 
 ## 🛠️ Tech Stack
 
-- **Backend:** PHP 8.x (Native & Modular Architecture)
-- **Frontend:** Vanilla JavaScript (ES6+), HTML5 Semantik, Modern CSS & Tailwind utility concepts
-- **PDF Engine:** Mozilla PDF.js & Canvas API
-- **Penyimpanan:** Flat-File JSON Engine dengan *Atomic Lock mechanism*
+- **Backend:** PHP 8.1+ (Native & Modular Architecture — `api.php`, `scripts/init_staff.php`)
+- **Frontend:** React 18 (`src/stack.jsx`), Vite 5 (`vite.config.js`), Tailwind CSS 3 (`src/utilities.css`), Vanilla JavaScript ES6+ (`assets/app.js`, `assets/fold.js`, `assets/pdf-tools.js`), dan `page-flip`
+- **PDF Engine:** Mozilla PDF.js (`vendor/pdfjs/`) & Canvas API
+- **Penyimpanan:** Flat-File JSON Engine (`koleksi/`) dengan *Atomic Lock mechanism*
 - **Server Support:** Apache / LiteSpeed (dengan dukungan konfigurasi `.htaccess`)
+
+---
+
+## 📁 Struktur Proyek
+
+```text
+lembarloka/
+├── assets/                   # Aset runtime & bundle frontend (app.js, fold.js, pdf-tools.js, stack.js, style.css)
+├── koleksi/                  # Penyimpanan flat-file JSON & dokumen PDF (terproteksi .htaccess)
+├── scripts/                  # Utilitas CLI (init_staff.php untuk inisialisasi akun staf)
+├── src/                      # Sumber komponen UI React & utilitas Tailwind CSS (stack.jsx, utilities.css)
+├── tests/                    # Test suite terisolasi (run_tests.php)
+├── vendor/pdfjs/             # Pustaka Mozilla PDF.js
+├── .deploy.env.example       # Template variabel lingkungan untuk deployment FTPS
+├── .htaccess                 # Aturan rewrite & hardening header Apache
+├── BACA-DULU.txt             # Panduan operasional, staging, dan backup ZIP
+├── LICENSE                   # Lisensi MIT
+├── api.php                   # Backend REST API & kontrol keamanan PHP
+├── deploy.bat                # Skrip bantu deployment Windows
+├── deploy_live.py            # Skrip sinkronisasi deployment FTPS ke hosting
+├── index.html                # Titik masuk aplikasi web
+├── package.json              # Dependensi & skrip build frontend (Vite, React, Tailwind CSS, page-flip)
+└── vite.config.js            # Konfigurasi build Vite (entry: src/stack.jsx -> assets/stack.js)
+```
+
+---
+
+## 🚀 Instalasi & Setup Lokal
+
+1. **Kloning repositori:**
+   ```bash
+   git clone https://github.com/dedyputra2024/lembarloka.git
+   cd lembarloka
+   ```
+2. **Build aset frontend (opsional jika mengubah `src/`):**
+   ```bash
+   npm install
+   npm run build
+   ```
+3. **Siapkan server PHP 8.1+ (Laragon / Apache / PHP built-in server):**
+   - Pastikan ekstensi PHP `zip`, `fileinfo`, `gd`, dan `openssl` aktif serta folder `koleksi/` dapat ditulis oleh PHP.
+4. **Buat akun staf awal melalui CLI** (tidak ada kredensial bawaan di kode sumber):
+   ```bash
+   php scripts/init_staff.php --username=admin --role=admin --name="Admin Sistem"
+   php scripts/init_staff.php --username=pustakawan --role=pustakawan --name="Pustakawan"
+   ```
+5. **Buka aplikasi:** Akses `http://localhost/lembarloka/` (atau `php -S localhost:8000` untuk pengujian cepat) melalui peramban.
 
 ---
 
@@ -77,11 +127,21 @@ php tests/run_tests.php
 
 Untuk menyinkronkan berkas runtime ke hosting produksi secara aman tanpa mengekspos kredensial ke Git:
 
-1. Salin template konfigurasi:
+1. Salin template konfigurasi ke luar root web (atau ke file yang diabaikan Git):
    ```bash
    cp .deploy.env.example .lembarloka.env
    ```
-2. Isi informasi host FTPS, username, dan password hosting pada file `.lembarloka.env` (file ini otomatis diabaikan oleh Git).
+2. Isi variabel konfigurasi pada `.lembarloka.env` sesuai kredensial FTPS hosting Anda:
+
+| Variabel | Keterangan | Contoh |
+| :--- | :--- | :--- |
+| `LEMBARLOKA_FTP_HOST` | Hostname server FTP/FTPS | `ftpupload.net` |
+| `LEMBARLOKA_FTP_PORT` | Port koneksi FTP | `21` |
+| `LEMBARLOKA_FTP_USER` | Username akun FTP | `GANTI_DENGAN_USERNAME_FTP` |
+| `LEMBARLOKA_FTP_PASS` | Password akun FTP | `GANTI_DENGAN_PASSWORD_FTP_BARU` |
+| `LEMBARLOKA_REMOTE_ROOT` | Direktori root target di server | `htdocs` |
+| `LEMBARLOKA_FTP_TLS` | Aktifkan FTPS TLS (`1` = aktif) | `1` |
+
 3. Jalankan skrip sinkronisasi otomatis:
    ```bash
    python deploy_live.py --cleanup-remote
@@ -91,6 +151,6 @@ Untuk menyinkronkan berkas runtime ke hosting produksi secara aman tanpa mengeks
 
 ## 📄 Lisensi & Hak Cipta
 
-Proyek ini dikembangkan untuk kebutuhan akses literasi digital terbuka. Hak cipta dokumen dan buku digital yang ada di dalam repositori sepenuhnya milik masing-masing penulis/penerbit sesuai lisensi yang tertera pada setiap metadata karya.
+Kode sumber proyek ini dilisensikan di bawah [MIT License](LICENSE) (Copyright © 2026 Dedy Saputra). Hak cipta dokumen dan buku digital yang disimpan di dalam koleksi sepenuhnya menjadi milik masing-masing penulis atau penerbit sesuai lisensi pada metadata karya.
 
-Dikembangkan dengan dedikasi untuk ekosistem literasi digital yang aman dan akuntabel.
+Dikembangkan oleh [Dedy Saputra](https://github.com/dedyputra2024) dengan dedikasi untuk ekosistem literasi digital yang aman, inklusif, dan akuntabel.
